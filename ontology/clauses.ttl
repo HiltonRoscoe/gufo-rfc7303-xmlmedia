@@ -1,0 +1,340 @@
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#clauses> a owl:Ontology ;
+    dc:title "gUFO-RFC 7303 XML Media Types clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration of RFC 7303. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+xmlmedia:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1 Introduction"@en .
+
+xmlmedia:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Notational Conventions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "2 Notational Conventions"@en .
+
+xmlmedia:Clause-2_1 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-2 ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "Requirements Language"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1 Requirements Language"@en .
+
+xmlmedia:Clause-2_2 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-2 ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Characters, Encodings, Charsets"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2 Characters, Encodings, Charsets"@en .
+
+xmlmedia:Clause-2_3 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-2 ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "MIME Entities, XML Entities"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2.3 MIME Entities, XML Entities"@en .
+
+xmlmedia:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Encoding Considerations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3 Encoding Considerations"@en .
+
+xmlmedia:Clause-3_1 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-3 ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "XML MIME Producers"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1 XML MIME Producers"@en .
+
+xmlmedia:Clause-3_2 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-3 ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "XML MIME Consumers"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2 XML MIME Consumers"@en .
+
+xmlmedia:Clause-3_3 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-3 ;
+    cov:clauseNumber "3.3" ;
+    cov:clauseTitle "The BOM and Encoding Conversions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.3 The BOM and Encoding Conversions"@en .
+
+xmlmedia:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "XML Media Types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "4 XML Media Types"@en .
+
+xmlmedia:Clause-4_1 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-4 ;
+    cov:clauseNumber "4.1" ;
+    cov:clauseTitle "XML MIME Entities"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.1 XML MIME Entities"@en .
+
+xmlmedia:Clause-4_2 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-4 ;
+    cov:clauseNumber "4.2" ;
+    cov:clauseTitle "Using '+xml' when Registering XML-Based Media Types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2 Using '+xml' when Registering XML-Based Media Types"@en .
+
+xmlmedia:Clause-4_3 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-4 ;
+    cov:clauseNumber "4.3" ;
+    cov:clauseTitle "Registration Guidelines for XML-Based Media Types Not Using '+xml'"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3 Registration Guidelines for XML-Based Media Types Not Using '+xml'"@en .
+
+xmlmedia:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Fragment Identifiers"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5 Fragment Identifiers"@en .
+
+xmlmedia:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ;
+    cov:clauseTitle "The Base URI"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "6 The Base URI"@en .
+
+xmlmedia:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ;
+    cov:clauseTitle "XML Versions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "7 XML Versions"@en .
+
+xmlmedia:Clause-8 a cov:Clause ;
+    cov:clauseNumber "8" ;
+    cov:clauseTitle "Examples"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8 Examples"@en .
+
+xmlmedia:Clause-8_1 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-8 ;
+    cov:clauseNumber "8.1" ;
+    cov:clauseTitle "UTF-8 Charset"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1 UTF-8 Charset"@en .
+
+xmlmedia:Clause-8_2 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-8 ;
+    cov:clauseNumber "8.2" ;
+    cov:clauseTitle "UTF-16 Charset"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2 UTF-16 Charset"@en .
+
+xmlmedia:Clause-8_3 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-8 ;
+    cov:clauseNumber "8.3" ;
+    cov:clauseTitle "Omitted Charset and 8-Bit MIME Entity"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8.3 Omitted Charset and 8-Bit MIME Entity"@en .
+
+xmlmedia:Clause-8_4 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-8 ;
+    cov:clauseNumber "8.4" ;
+    cov:clauseTitle "Omitted Charset and 16-Bit MIME Entity"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8.4 Omitted Charset and 16-Bit MIME Entity"@en .
+
+xmlmedia:Clause-8_5 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-8 ;
+    cov:clauseNumber "8.5" ;
+    cov:clauseTitle "Omitted Charset, No Internal Encoding Declaration"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8.5 Omitted Charset, No Internal Encoding Declaration"@en .
+
+xmlmedia:Clause-8_6 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-8 ;
+    cov:clauseNumber "8.6" ;
+    cov:clauseTitle "UTF-16BE Charset"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8.6 UTF-16BE Charset"@en .
+
+xmlmedia:Clause-8_7 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-8 ;
+    cov:clauseNumber "8.7" ;
+    cov:clauseTitle "Non-UTF Charset"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8.7 Non-UTF Charset"@en .
+
+xmlmedia:Clause-8_8 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-8 ;
+    cov:clauseNumber "8.8" ;
+    cov:clauseTitle "INCONSISTENT EXAMPLE: Conflicting Charset and Internal Encoding"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8.8 INCONSISTENT EXAMPLE: Conflicting Charset and Internal Encoding"@en .
+
+xmlmedia:Clause-8_9 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-8 ;
+    cov:clauseNumber "8.9" ;
+    cov:clauseTitle "INCONSISTENT EXAMPLE: Conflicting Charset and BOM"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8.9 INCONSISTENT EXAMPLE: Conflicting Charset and BOM"@en .
+
+xmlmedia:Clause-9 a cov:Clause ;
+    cov:clauseNumber "9" ;
+    cov:clauseTitle "IANA Considerations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "9 IANA Considerations"@en .
+
+xmlmedia:Clause-9_1 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-9 ;
+    cov:clauseNumber "9.1" ;
+    cov:clauseTitle "application/xml Registration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "9.1 application/xml Registration"@en .
+
+xmlmedia:Clause-9_2 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-9 ;
+    cov:clauseNumber "9.2" ;
+    cov:clauseTitle "text/xml Registration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "9.2 text/xml Registration"@en .
+
+xmlmedia:Clause-9_3 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-9 ;
+    cov:clauseNumber "9.3" ;
+    cov:clauseTitle "application/xml-external-parsed-entity Registration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "9.3 application/xml-external-parsed-entity Registration"@en .
+
+xmlmedia:Clause-9_4 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-9 ;
+    cov:clauseNumber "9.4" ;
+    cov:clauseTitle "text/xml-external-parsed-entity Registration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "9.4 text/xml-external-parsed-entity Registration"@en .
+
+xmlmedia:Clause-9_5 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-9 ;
+    cov:clauseNumber "9.5" ;
+    cov:clauseTitle "application/xml-dtd Registration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5 application/xml-dtd Registration"@en .
+
+xmlmedia:Clause-9_6 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-9 ;
+    cov:clauseNumber "9.6" ;
+    cov:clauseTitle "The '+xml' Naming Convention for XML-Based Media Types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "9.6 The '+xml' Naming Convention for XML-Based Media Types"@en .
+
+xmlmedia:Clause-9_6_1 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-9_6 ;
+    cov:clauseNumber "9.6.1" ;
+    cov:clauseTitle "The '+xml' Structured Syntax Suffix Registration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "9.6.1 The '+xml' Structured Syntax Suffix Registration"@en .
+
+xmlmedia:Clause-10 a cov:Clause ;
+    cov:clauseNumber "10" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "10 Security Considerations"@en .
+
+xmlmedia:Clause-11 a cov:Clause ;
+    cov:clauseNumber "11" ;
+    cov:clauseTitle "References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "11 References"@en .
+
+xmlmedia:Clause-11_1 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-11 ;
+    cov:clauseNumber "11.1" ;
+    cov:clauseTitle "Normative References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "11.1 Normative References"@en .
+
+xmlmedia:Clause-11_2 a cov:Clause ;
+    cov:parentClause xmlmedia:Clause-11 ;
+    cov:clauseNumber "11.2" ;
+    cov:clauseTitle "Informative References"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "11.2 Informative References"@en .

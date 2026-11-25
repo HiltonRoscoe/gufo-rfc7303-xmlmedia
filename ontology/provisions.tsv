@@ -1,0 +1,52 @@
+2.1	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this specification are to be interpreted as described in [RFC2119].
+2.2	RECOMMENDED	The use of UTF-32 is NOT RECOMMENDED for XML MIME entities.
+3	RECOMMENDED	The use of UTF-8, without a BOM, is RECOMMENDED for all XML MIME entities.
+3.1	SHOULD	XML-aware MIME producers SHOULD supply a charset parameter and/or an appropriate BOM with non-UTF-8-encoded XML MIME entities that lack an encoding declaration.
+3.1	SHOULD	Such producers SHOULD remove or correct an encoding declaration that is known to be incorrect (for example, as a result of transcoding).
+3.1	MUST	Thompson & Lilley Standards Track [Page 6] RFC 7303 XML Media Types July 2014 XML-aware MIME producers MUST supply an XML text declaration at the beginning of non-UNICODE XML external parsed entities that would otherwise begin with the hexadecimal octet sequences 0xFE 0xFF, 0xFF 0xFE or 0xEF 0xBB 0xBF, in order to avoid the mistaken detection of a BOM.
+3.1	MUST NOT	XML-unaware MIME producers MUST NOT supply a charset parameter with an XML MIME entity unless the entity's character encoding is reliably known.
+3.1	RECOMMENDED	XML MIME producers are RECOMMENDED to provide means for users to control what value, if any, is given to charset parameters for XML MIME entities, for example, by giving users control of the configuration of Web server filename-to-Content-Type-header mappings on a file-by-file or suffix basis.
+3.2	SHOULD	Thompson & Lilley Standards Track [Page 7] RFC 7303 XML Media Types July 2014 Whenever the above determines a source of encoding information as authoritative, consumers SHOULD process XML MIME entities based on that information.
+3.2	MUST	XML-aware consumers MUST follow the requirements in section 4.3.3 of [XML] that directly address this case.
+3.2	SHOULD NOT	XML-unaware MIME consumers SHOULD NOT assume a default encoding in this case.
+3.3	MUST	Section 4.3.3 of [XML] specifies that UTF-16 XML MIME entities not labelled as "utf-16le" or "utf-16be" MUST begin with a BOM, U+FEFF, which appears as the hexadecimal octet sequence 0xFE 0xFF (big- endian) or 0xFF 0xFE (little-endian).
+3.3	MUST	Due to the presence of the BOM, applications that convert XML from UTF-16 to an encoding other than UTF-8 MUST strip the BOM before conversion.
+3.3	MUST	Similarly, when converting from another encoding into UTF-16, either without a charset parameter or labelled "utf-16", the BOM MUST be added unless the original encoding was UTF-8 and a BOM was already present, in which case it MUST be transcoded into the appropriate UTF-16 BOM.
+3.3	MUST	Thompson & Lilley Standards Track [Page 8] RFC 7303 XML Media Types July 2014 Applications that convert XML from UTF-8 to an encoding other than UTF-16 MUST strip the BOM, if present, before conversion.
+3.3	MAY	Applications that convert XML into UTF-8 MAY add a BOM.
+3.3	MUST NOT	When an XML MIME entity is encoded in "utf-16le" or "utf-16be", it MUST NOT begin with the BOM but SHOULD contain an in-band XML encoding declaration.
+3.3	MUST	Conversion from UTF-8 or UTF-16 (unlabelled, or labelled with "utf-16") to "utf-16be" or "utf-16le" MUST strip a BOM if present.
+3.3	MUST	Conversion from UTF-16 labelled "utf-16le" or "utf-16be" to UTF-16 without a label or labelled "utf-16" MUST add the appropriate BOM.
+3.3	MAY	Conversion from UTF-16 labelled "utf-16le" or "utf-16be" to UTF-8 MAY add a UTF-8 BOM, but this is NOT RECOMMENDED.
+3.3	SHOULD	Consumers that do not support UTF-32 SHOULD nonetheless recognise UTF-32 signatures in order to give helpful error messages (instead of treating them as invalid UTF-16).
+4.1	SHOULD	Appropriate usage for the types registered below is as follows: document entities: The media types application/xml or text/xml, or a more specific media type (see Section 9.6), SHOULD be used.
+4.1	SHOULD	external DTD subsets: The media type application/xml-dtd SHOULD be used.
+4.1	MUST NOT	The media types application/xml and text/xml MUST NOT be used.
+4.1	SHOULD	external parsed entities: The media types application/xml-external- parsed-entity or text/xml-external-parsed-entity SHOULD be used.
+4.1	MUST NOT	The media types application/xml and text/xml MUST NOT be used unless the parsed entities are also well-formed "document entities".
+4.1	SHOULD	Thompson & Lilley Standards Track [Page 9] RFC 7303 XML Media Types July 2014 external parameter entities: The media type application/xml-dtd SHOULD be used.
+4.1	MUST NOT	The media types application/xml and text/xml MUST NOT be used.
+4.1	RECOMMENDED	However, application/xml and application/xml- external-parsed-entity are still RECOMMENDED, to avoid possible confusion based on the earlier distinction.
+4.1	RECOMMENDED	Thompson & Lilley Standards Track [Page 10] RFC 7303 XML Media Types July 2014 However, developers of such media types are RECOMMENDED to use this specification as a basis for their registration.
+4.2	SHOULD	When a new media type is introduced for an XML-based format, the name of the media type SHOULD end with '+xml' unless generic XML processing is in some way inappropriate for documents of the new type.
+4.2	SHOULD	Media types following the naming convention '+xml' SHOULD define the charset parameter for consistency, since XML-generic processing by definition treats all XML MIME entities uniformly as regards character encoding information.
+4.3	SHOULD	Registrations for new XML-based media types that do _not_ use the '+xml' suffix SHOULD, in specifying the charset parameter and encoding considerations, define them as: "Same as [charset parameter / encoding considerations] of application/xml as specified in RFC 7303".
+4.3	RECOMMENDED	Defining the charset parameter is RECOMMENDED, since this information can be used by XML processors to determine authoritatively the character encoding of the XML MIME entity in the absence of a BOM.
+4.3	SHOULD	If there are some reasons not to follow this advice, they SHOULD be included as part of the registration.
+4.3	SHOULD	Thompson & Lilley Standards Track [Page 12] RFC 7303 XML Media Types July 2014 These registrations SHOULD specify that the XML-based media type being registered has all of the security considerations described in this specification plus any additional considerations specific to that media type.
+4.3	SHOULD	These registrations SHOULD also make reference to this specification in specifying magic numbers, base URIs, and use of the BOM.
+4.3	MAY	These registrations MAY reference the application/xml registration in this document in specifying interoperability and fragment identifier considerations, if these considerations are not overridden by issues specific to that media type.
+5	MUST	When the syntax of a fragment identifier part of any URI or Internationalized Resource Identifier (IRI) ([RFC3987]) with a retrieved media type governed by this specification conforms to the syntax specified in [XPointerFramework], conforming applications MUST interpret such fragment identifiers as designating whatever is specified by the [XPointerFramework] together with any other specifications governing the XPointer schemes used in those identifiers that the applications support.
+5	MUST	Conforming applications MUST support the 'element' scheme as defined in [XPointerElement], but need not support other schemes.
+5	SHOULD NOT	Generic processors of XML MIME entities SHOULD NOT implement unregistered XPointer schemes ([XPtrRegPolicy] describes requirements and procedures for registering schemes).
+5	SHOULD NOT	If [XPointerFramework] and [XPointerElement] are inappropriate for some XML-based media type, it SHOULD NOT follow the naming convention '+xml'.
+6	MAY	An XML MIME entity of type application/xml, text/xml, application/ xml-external-parsed-entity, or text/xml-external-parsed-entity MAY use the xml:base attribute, as described in [XMLBase], to embed a base URI in that entity for use in resolving relative URI references (see Section 5.1 of [RFC3986]).
+6	RECOMMENDED	Since conforming XML processors need not always read and process external entities, the effect of such an external default is uncertain; therefore, its use is NOT RECOMMENDED.
+7	SHOULD	Specifications and recommendations based on or referring to this RFC SHOULD indicate any limitations on the particular versions or editions of XML to be used.
+9.1	MUST	For 7-bit transports, 7bit data, for example, US- ASCII-encoded data, does not require content-transfer-encoding, but 8bit or binary data, for example, UTF-8 or UTF-16 data, MUST be content-transfer-encoded in quoted-printable or base64.
+9.1	MUST	For 8-bit clean transport (e.g., 8BITMIME ESMTP [RFC6152] or NNTP [RFC3977]), 7bit or 8bit data, for example, US-ASCII or UTF-8 data, does not require content-transfer-encoding, but binary data, for example, data with a UTF-16 encoding, MUST be content- transfer-encoded in base64.
+9.6.1	MUST	Fragment identifier considerations: Registrations that use this '+xml' convention MUST also make reference to this document, specifically Section 5, in specifying fragment identifier syntax Thompson & Lilley Standards Track [Page 23] RFC 7303 XML Media Types July 2014 and semantics, and they MAY restrict the syntax to a specified subset of schemes, except that they MUST NOT disallow barenames or 'element' scheme pointers.
+9.6.1	MAY	They MAY further require support for other registered schemes.
+9.6.1	MAY	They also MAY add additional syntax (which MUST NOT overlap with [XPointerFramework] syntax) together with associated semantics, and they MAY add additional semantics for barename XPointers that, as provided for in Section 5, will only apply when this document does not define an interpretation.
+10	SHOULD	Display processors SHOULD either filter such material from displayed text or else make sure to reset all important settings after a given display operation is complete.
+10	SHOULD	As such, the ability to program keys SHOULD be blocked either by filtering or by disabling the ability to program keys entirely.

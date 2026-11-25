@@ -1,0 +1,347 @@
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-RFC 7303 XML Media Types spine"@en ;
+    rdfs:comment """
+        Phase 1 spine for RFC 7303, XML Media Types, July 2014.
+        This module imports gUFO and https://hiltonroscoe.com/ns/gufo/markup# only.
+
+        Reference rows, written before the axioms:
+
+        markup. Not a named shared model. Import. Publication, formal language,
+        constraint, violation, amends, and alignsWith stay in that ontology.
+
+        XML 1.0. The bibliographic entry names the Fifth Edition of November 2008
+        and also the latest version. Section 7 allows version 1.1 and any edition
+        that makes no incompatible change to section 4.3.3. gUFO-XML models
+        XML 1.0 Fifth Edition, 26 November 2008. The edition test fails. T2.
+        Citation in ontology/citations.ttl. This module does not owl:imports
+        https://hiltonroscoe.com/ns/gufo/xml#. This owner axiom is false of an
+        XML MIME entity: an xml1 document is a Fifth Edition data object, and
+        the document entity of that edition is the unnamed starting entity.
+        A media type here may carry XML 1.1, and the MIME entity is the
+        encapsulation rather than that entity. markup:alignsWith is only in
+        ontology/alignment.ttl. Not a subclass.
+
+        XML 1.1 (Second Edition), September 2006. No ontology. T4. Citation.
+        No classes for that recommendation. No import of an XML 1.1 ontology.
+
+        XML Base (Second Edition), January 2009. No ontology. T4. The base-URI
+        leaf is recorded. No URI class is declared. The URI owner has no ontology yet.
+
+        XPointer Framework and the element scheme, March 2003. No ontology. T4.
+        Fragment leaves are recorded. No pointer classes are declared.
+
+        RFC 3986 and RFC 3987. No ontology in this family yet. T4. Citation.
+        No URI class and no IRI class.
+
+        Media types are individuals of xmlmedia:MediaType. Later specifications
+        cite this ontology. They do not declare another media-type class.
+        Definitions here are original wording. xmlmedia:specQuote is unused.
+    """@en .
+
+xmlmedia:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Publication individuals. Not new publication classes.
+# ---------------------------------------------------------------------------
+
+xmlmedia:rfc7303 a markup:HostSpecification ;
+    rdfs:label "RFC 7303"@en ;
+    rdfs:comment "The Standards Track publication of July 2014 that hosts this language. It is not a media type."@en .
+
+xmlmedia:rfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    rdfs:comment "The requirements-language publication named by section 2.1. The individual is that publication in its cited role. It is not a new class."@en ;
+    cov:clauseNumber "2.1" .
+
+# ---------------------------------------------------------------------------
+# One media-type class. Registered types are individuals.
+# ---------------------------------------------------------------------------
+
+xmlmedia:MediaType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "media type"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A media type is one registered or conventionally named type/subtype pair. Every XML media type is an individual of this class, including a type that uses the structured-syntax suffix. Later specifications cite this class. They do not declare another media-type class."@en ;
+    cov:clauseNumber "1" .
+
+xmlmedia:typeName a owl:DatatypeProperty ;
+    rdfs:label "type name"@en ;
+    rdfs:comment "The top-level registration name, such as application or text."@en ;
+    rdfs:domain xmlmedia:MediaType ;
+    rdfs:range xsd:string .
+
+xmlmedia:subtypeName a owl:DatatypeProperty ;
+    rdfs:label "subtype name"@en ;
+    rdfs:comment "The registration subtype, such as xml or xml-dtd."@en ;
+    rdfs:domain xmlmedia:MediaType ;
+    rdfs:range xsd:string .
+
+xmlmedia:aliases a owl:ObjectProperty ;
+    rdfs:label "aliases"@en ;
+    rdfs:comment "Relates a text-registration individual to the application-registration individual whose registration it repeats apart from the top-level type name. The two individuals are not the same media type."@en ;
+    rdfs:domain xmlmedia:MediaType ;
+    rdfs:range xmlmedia:MediaType .
+
+xmlmedia:applicationXml a xmlmedia:MediaType ;
+    xmlmedia:typeName "application" ;
+    xmlmedia:subtypeName "xml" ;
+    rdfs:label "application/xml"@en ;
+    rdfs:comment "The registration for an XML MIME entity that is a document entity, and for a more specific type that still uses this default when no narrower type is chosen."@en ;
+    cov:clauseNumber "9.1" .
+
+xmlmedia:textXml a xmlmedia:MediaType ;
+    xmlmedia:typeName "text" ;
+    xmlmedia:subtypeName "xml" ;
+    xmlmedia:aliases xmlmedia:applicationXml ;
+    rdfs:label "text/xml"@en ;
+    rdfs:comment "The text alias of application/xml. Same registration aside from the top-level type name. Not the same individual."@en ;
+    cov:clauseNumber "9.2" .
+
+xmlmedia:applicationXmlExternalParsedEntity a xmlmedia:MediaType ;
+    xmlmedia:typeName "application" ;
+    xmlmedia:subtypeName "xml-external-parsed-entity" ;
+    rdfs:label "application/xml-external-parsed-entity"@en ;
+    rdfs:comment "The registration for an external parsed entity that is not being used as a document entity."@en ;
+    cov:clauseNumber "9.3" .
+
+xmlmedia:textXmlExternalParsedEntity a xmlmedia:MediaType ;
+    xmlmedia:typeName "text" ;
+    xmlmedia:subtypeName "xml-external-parsed-entity" ;
+    xmlmedia:aliases xmlmedia:applicationXmlExternalParsedEntity ;
+    rdfs:label "text/xml-external-parsed-entity"@en ;
+    rdfs:comment "The text alias of application/xml-external-parsed-entity. Not the same individual."@en ;
+    cov:clauseNumber "9.4" .
+
+xmlmedia:applicationXmlDtd a xmlmedia:MediaType ;
+    xmlmedia:typeName "application" ;
+    xmlmedia:subtypeName "xml-dtd" ;
+    rdfs:label "application/xml-dtd"@en ;
+    rdfs:comment "The registration for an external DTD subset or an external parameter entity."@en ;
+    cov:clauseNumber "9.5" .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        xmlmedia:applicationXml
+        xmlmedia:textXml
+        xmlmedia:applicationXmlExternalParsedEntity
+        xmlmedia:textXmlExternalParsedEntity
+        xmlmedia:applicationXmlDtd
+    ) .
+
+xmlmedia:StructuredSyntaxSuffix a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "structured syntax suffix"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A suffix registered for a family of media types. It is not a media type and not a second media-type class."@en ;
+    cov:clauseNumber "9.6" .
+
+xmlmedia:hasStructuredSyntaxSuffix a owl:ObjectProperty ;
+    rdfs:label "has structured syntax suffix"@en ;
+    rdfs:comment "Relates a media-type individual to a suffix that its subtype uses. The five registrations in this specification do not use one."@en ;
+    rdfs:domain xmlmedia:MediaType ;
+    rdfs:range xmlmedia:StructuredSyntaxSuffix .
+
+xmlmedia:plusXml a xmlmedia:StructuredSyntaxSuffix ;
+    rdfs:label "+xml"@en ;
+    rdfs:comment "The structured syntax suffix for an XML-based media type registered outside the five types in this specification."@en ;
+    cov:clauseNumber "4.2" .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:sourceIndividual xmlmedia:applicationXml ;
+    owl:assertionProperty xmlmedia:hasStructuredSyntaxSuffix ;
+    owl:targetIndividual xmlmedia:plusXml .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:sourceIndividual xmlmedia:textXml ;
+    owl:assertionProperty xmlmedia:hasStructuredSyntaxSuffix ;
+    owl:targetIndividual xmlmedia:plusXml .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:sourceIndividual xmlmedia:applicationXmlExternalParsedEntity ;
+    owl:assertionProperty xmlmedia:hasStructuredSyntaxSuffix ;
+    owl:targetIndividual xmlmedia:plusXml .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:sourceIndividual xmlmedia:textXmlExternalParsedEntity ;
+    owl:assertionProperty xmlmedia:hasStructuredSyntaxSuffix ;
+    owl:targetIndividual xmlmedia:plusXml .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:sourceIndividual xmlmedia:applicationXmlDtd ;
+    owl:assertionProperty xmlmedia:hasStructuredSyntaxSuffix ;
+    owl:targetIndividual xmlmedia:plusXml .
+
+# ---------------------------------------------------------------------------
+# The MIME encapsulation. Not the XML entity, and not the media type.
+# ---------------------------------------------------------------------------
+
+xmlmedia:XmlMimeEntity a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlmedia:hasMediaType ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xmlmedia:MediaType
+    ] ;
+    rdfs:label "XML MIME entity"@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. An XML entity encapsulated in a MIME entity. It is a functional complex of header fields and content. It is not a media type, and it is not the XML entity that the encapsulation carries."@en ;
+    cov:clauseNumber "2.3" .
+
+xmlmedia:hasMediaType a owl:ObjectProperty ;
+    rdfs:label "has media type"@en ;
+    rdfs:comment "Relates an XML MIME entity to the one media-type individual that labels it."@en ;
+    rdfs:domain xmlmedia:XmlMimeEntity ;
+    rdfs:range xmlmedia:MediaType .
+
+xmlmedia:XmlDocumentEntity a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlmedia:XmlMimeEntity ;
+    rdfs:label "document-entity MIME entity"@en ;
+    rdfs:comment "Particular: object, via the XML MIME entity. Stereotype: gufo:SubKind. An XML MIME entity whose XML content is a document entity. It may also be usable as an external parsed entity. It is not a subclass of a Fifth Edition document."@en ;
+    cov:clauseNumber "4.1" .
+
+xmlmedia:ExternalParsedEntity a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlmedia:XmlMimeEntity ;
+    rdfs:label "external-parsed-entity MIME entity"@en ;
+    rdfs:comment "Particular: object, via the XML MIME entity. Stereotype: gufo:SubKind. An XML MIME entity whose XML content is an external parsed entity. Where it is not also a document entity, application/xml and text/xml are forbidden."@en ;
+    cov:clauseNumber "4.1" .
+
+xmlmedia:ExternalDtdSubset a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlmedia:XmlMimeEntity ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlmedia:hasMediaType ;
+        owl:allValuesFrom [
+            a owl:Class ;
+            owl:complementOf [
+                a owl:Class ;
+                owl:oneOf ( xmlmedia:applicationXml xmlmedia:textXml )
+            ]
+        ]
+    ] ;
+    owl:disjointWith xmlmedia:XmlDocumentEntity , xmlmedia:ExternalParsedEntity ;
+    rdfs:label "external DTD subset"@en ;
+    rdfs:comment "Particular: object, via the XML MIME entity. Stereotype: gufo:SubKind. An XML MIME entity whose XML content is an external DTD subset. It does not parse as a document. application/xml and text/xml are forbidden. The element that would spell a declaration is not this entity."@en ;
+    cov:clauseNumber "4.1" .
+
+xmlmedia:ExternalParameterEntity a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlmedia:XmlMimeEntity ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlmedia:hasMediaType ;
+        owl:allValuesFrom [
+            a owl:Class ;
+            owl:complementOf [
+                a owl:Class ;
+                owl:oneOf ( xmlmedia:applicationXml xmlmedia:textXml )
+            ]
+        ]
+    ] ;
+    owl:disjointWith xmlmedia:XmlDocumentEntity , xmlmedia:ExternalParsedEntity , xmlmedia:ExternalDtdSubset ;
+    rdfs:label "external parameter entity"@en ;
+    rdfs:comment "Particular: object, via the XML MIME entity. Stereotype: gufo:SubKind. An XML MIME entity whose XML content is an external parameter entity. application/xml and text/xml are forbidden."@en ;
+    cov:clauseNumber "4.1" .
+
+# An external parsed entity that is not a document entity cannot use
+# application/xml or text/xml. Overlap with a document entity is allowed.
+[
+    owl:intersectionOf (
+        xmlmedia:ExternalParsedEntity
+        [ a owl:Class ; owl:complementOf xmlmedia:XmlDocumentEntity ]
+    ) ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlmedia:hasMediaType ;
+        owl:allValuesFrom [
+            a owl:Class ;
+            owl:complementOf [
+                a owl:Class ;
+                owl:oneOf ( xmlmedia:applicationXml xmlmedia:textXml )
+            ]
+        ]
+    ]
+] .
+
+# ---------------------------------------------------------------------------
+# Qualities of the MIME entity. The value is a literal on the quality.
+# ---------------------------------------------------------------------------
+
+xmlmedia:CharsetParameter a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "charset parameter"@en ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind. The MIME charset parameter of an XML MIME entity. The label is a literal on this quality. The encoding declaration inside the XML content is not this quality."@en ;
+    cov:clauseNumber "2.2" .
+
+xmlmedia:hasCharsetName a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:label "has charset name"@en ;
+    rdfs:comment "The MIME charset label of a charset parameter."@en ;
+    rdfs:domain xmlmedia:CharsetParameter ;
+    rdfs:range xsd:string .
+
+xmlmedia:LeadingByteOrderMark a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "leading byte-order mark"@en ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind. A byte-order mark at the start of an XML MIME entity. It is a signature of the entity, not markup and not character data. The form is a literal on this quality."@en ;
+    cov:clauseNumber "3.3" .
+
+xmlmedia:hasByteOrderMarkForm a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:label "has byte-order mark form"@en ;
+    rdfs:comment "Which leading signature is present, named as the octet order rather than as a conversion step."@en ;
+    rdfs:domain xmlmedia:LeadingByteOrderMark ;
+    rdfs:range xsd:string .
+
+xmlmedia:Utf16NotEndianLabelled a owl:Class , gufo:Role ;
+    rdfs:subClassOf xmlmedia:XmlMimeEntity ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty [ owl:inverseOf gufo:inheresIn ] ;
+        owl:someValuesFrom xmlmedia:LeadingByteOrderMark
+    ] ;
+    rdfs:label "UTF-16 entity without an endian-specific label"@en ;
+    rdfs:comment "Particular: object, via the XML MIME entity. Stereotype: gufo:Role. An XML MIME entity whose character encoding is UTF-16 and whose charset label is neither utf-16le nor utf-16be. A leading byte-order mark inheres in it."@en ;
+    cov:clauseNumber "3.3" .
+
+xmlmedia:Utf16EndianLabelled a owl:Class , gufo:Role ;
+    rdfs:subClassOf xmlmedia:XmlMimeEntity ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty [ owl:inverseOf gufo:inheresIn ] ;
+        owl:allValuesFrom [ owl:complementOf xmlmedia:LeadingByteOrderMark ]
+    ] ;
+    owl:disjointWith xmlmedia:Utf16NotEndianLabelled ;
+    rdfs:label "endian-labelled UTF-16 entity"@en ;
+    rdfs:comment "Particular: object, via the XML MIME entity. Stereotype: gufo:Role. An XML MIME entity encoded as utf-16le or utf-16be. No leading byte-order mark inheres in it."@en ;
+    cov:clauseNumber "3.3" .
+
+# ---------------------------------------------------------------------------
+# Authority rules. Abstract individuals, not a converter run.
+# ---------------------------------------------------------------------------
+
+xmlmedia:EncodingAuthorityConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "encoding-authority constraint"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A rule about which source of character-encoding information is authoritative. The text checks a leading byte-order mark before the charset parameter. The rule is not a producer and not a converter."@en ;
+    cov:clauseNumber "3.2" .
+
+xmlmedia:bomIsAuthoritative a xmlmedia:EncodingAuthorityConstraint ;
+    rdfs:label "byte-order mark is authoritative"@en ;
+    rdfs:comment "When a leading byte-order mark is present, it is the authoritative encoding source."@en .
+
+xmlmedia:charsetIsAuthoritativeAbsentBom a xmlmedia:EncodingAuthorityConstraint ;
+    rdfs:label "charset parameter is authoritative when no byte-order mark is present"@en ;
+    rdfs:comment "When no leading byte-order mark is present, a charset parameter that is present is the authoritative encoding source."@en .

@@ -1,0 +1,31 @@
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2. The cited XML edition is not the modeled Fifth Edition alone.
+# This module does not owl:imports https://hiltonroscoe.com/ns/gufo/xml#.
+# This owner axiom is false: xml1:DocumentEntity is the unnamed starting
+# entity of XML 1.0 Fifth Edition, 26 November 2008. An XML MIME entity
+# may carry XML 1.1, and the MIME entity is the encapsulation rather than
+# that entity. markup:alignsWith is not a subclass.
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlmedia#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-RFC 7303 alignment to gUFO-XML"@en ;
+    rdfs:comment """
+        The only module that states markup:alignsWith.
+        It does not import https://hiltonroscoe.com/ns/gufo/xml#.
+        This owner axiom is false of each class below: the gUFO-XML class
+        is an entity of XML 1.0 Fifth Edition, 26 November 2008.
+        Section 7 of RFC 7303 allows XML 1.1 and any edition that makes
+        no incompatible change to section 4.3.3. The MIME entity is also
+        the encapsulation, not the XML entity.
+    """@en .
+
+xmlmedia:XmlDocumentEntity markup:alignsWith xml1:DocumentEntity .
+xmlmedia:ExternalParsedEntity markup:alignsWith xml1:ExternalEntity .
+xmlmedia:ExternalParameterEntity markup:alignsWith xml1:ParameterEntity .
+xmlmedia:ExternalDtdSubset markup:alignsWith xml1:ExternalSubset .
