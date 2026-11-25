@@ -1,0 +1,59 @@
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation-record module. Bookkeeping. The spine does not import this ontology.
+# No domain class is declared here. No owl:imports of a cited ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlmedia#> ,
+                <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    dc:title "gUFO-RFC 7303 citation records"@en ;
+    rdfs:comment """
+        T2 and T4 rows. A reasoned spine does not import this module.
+        Cited edition and modeled edition are different strings for XML,
+        so the spine does not import the XML ontology.
+    """@en .
+
+xmlmedia:citedXml a markup:ReferencedPublication ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0 (Fifth Edition), November 2008, or any edition or version, including XML 1.1, that makes no incompatible change to Section 4.3.3" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:label "cited XML"@en ;
+    rdfs:comment "T2. The bibliographic entry names the Fifth Edition and the latest version, and section 7 widens the reference beyond that edition."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+xmlmedia:citedXml11 a markup:ReferencedPublication ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.1 (Second Edition), September 2006" ;
+    rdfs:label "cited XML 1.1"@en ;
+    rdfs:comment "T4. No ontology models this edition. No classes are declared for it."@en .
+
+xmlmedia:citedXmlBase a markup:ReferencedPublication ;
+    cit:citedEdition "XML Base (Second Edition), 28 January 2009" ;
+    rdfs:label "cited XML Base"@en ;
+    rdfs:comment "T4. No ontology. The base-URI leaf is recorded. No URI class is declared."@en .
+
+xmlmedia:citedXPointerFramework a markup:ReferencedPublication ;
+    cit:citedEdition "XPointer Framework, 25 March 2003" ;
+    rdfs:label "cited XPointer Framework"@en ;
+    rdfs:comment "T4. No ontology. Fragment interpretation is not re-axiomatized."@en .
+
+xmlmedia:citedXPointerElement a markup:ReferencedPublication ;
+    cit:citedEdition "XPointer element() Scheme, 25 March 2003" ;
+    rdfs:label "cited XPointer element scheme"@en ;
+    rdfs:comment "T4. No ontology. The element scheme is not re-axiomatized."@en .
+
+xmlmedia:citedRfc3986 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 3986, January 2005" ;
+    rdfs:label "cited RFC 3986"@en ;
+    rdfs:comment "T4. The URI ontology has no axioms in this family yet. No URI class is declared here."@en .
+
+xmlmedia:citedRfc3987 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 3987, January 2005" ;
+    rdfs:label "cited RFC 3987"@en ;
+    rdfs:comment "T4. No IRI ontology. No IRI class is declared here."@en .
+
+xmlmedia:rfc2119 cit:citedEdition "RFC 2119, March 1997" .

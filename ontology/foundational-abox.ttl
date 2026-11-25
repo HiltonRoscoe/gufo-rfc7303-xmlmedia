@@ -1,0 +1,32 @@
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlmedia#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-RFC 7303 XML Media Types examples"@en ;
+    rdfs:comment "Examples for the one media-type class: a document-entity MIME entity, its charset quality, a UTF-16 entity with a leading byte-order mark, and an external DTD subset labeled application/xml-dtd."@en .
+
+xmlmedia:exampleDocumentEntity a xmlmedia:XmlDocumentEntity ;
+    xmlmedia:hasMediaType xmlmedia:applicationXml ;
+    rdfs:label "example document MIME entity"@en .
+
+xmlmedia:exampleCharset a xmlmedia:CharsetParameter ;
+    gufo:inheresIn xmlmedia:exampleDocumentEntity ;
+    xmlmedia:hasCharsetName "utf-8" ;
+    rdfs:label "example charset parameter"@en .
+
+xmlmedia:exampleUtf16Entity a xmlmedia:Utf16NotEndianLabelled ;
+    xmlmedia:hasMediaType xmlmedia:applicationXml ;
+    rdfs:label "example UTF-16 entity without an endian-specific label"@en .
+
+xmlmedia:exampleBom a xmlmedia:LeadingByteOrderMark ;
+    gufo:inheresIn xmlmedia:exampleUtf16Entity ;
+    xmlmedia:hasByteOrderMarkForm "fe-ff" ;
+    rdfs:label "example leading byte-order mark"@en .
+
+xmlmedia:exampleDtd a xmlmedia:ExternalDtdSubset ;
+    xmlmedia:hasMediaType xmlmedia:applicationXmlDtd ;
+    rdfs:label "example external DTD subset"@en .

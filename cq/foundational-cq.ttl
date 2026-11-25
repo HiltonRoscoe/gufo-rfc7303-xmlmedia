@@ -1,0 +1,123 @@
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-RFC 7303 XML Media Types competency questions"@en ;
+    rdfs:comment "The five registrations are individuals of one media-type class. A forbidden label on an external DTD subset makes the ontology inconsistent. text/xml is not the same individual as application/xml."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xmlmedia#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xmlmedia#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#cq-spine-imports> a cq:Question ;
+    cq:id "spine-imports" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 2 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        SELECT ?imported WHERE {
+            <https://hiltonroscoe.com/ns/gufo/xmlmedia#> owl:imports ?imported
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#cq-media-types> a cq:Question ;
+    cq:id "five-media-types" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 5 ;
+    cq:sparql """
+        PREFIX xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#>
+        SELECT ?type WHERE { ?type a xmlmedia:MediaType }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#cq-alias> a cq:Question ;
+    cq:id "text-xml-aliases-application-xml" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#>
+        ASK { xmlmedia:textXml xmlmedia:aliases xmlmedia:applicationXml }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#cq-example> a cq:Question ;
+    cq:id "example-document-uses-application-xml" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#>
+        ASK {
+            xmlmedia:exampleDocumentEntity a xmlmedia:XmlDocumentEntity ;
+                xmlmedia:hasMediaType xmlmedia:applicationXml .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#cq-dtd-disjoint> a cq:Question ;
+    cq:id "dtd-not-document-entity" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlmedia:ExternalDtdSubset ;
+    cq:right xmlmedia:XmlDocumentEntity .
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#cq-dtd-forbidden> a cq:Question ;
+    cq:id "dtd-not-labeled-application-xml" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        xmlmedia:hasMediaType a owl:ObjectProperty .
+        xmlmedia:probeDtd a xmlmedia:ExternalDtdSubset ;
+            xmlmedia:hasMediaType xmlmedia:applicationXml .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#cq-alias-same> a cq:Question ;
+    cq:id "text-xml-is-not-application-xml" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        xmlmedia:textXml owl:sameAs xmlmedia:applicationXml .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#cq-endian-bom> a cq:Question ;
+    cq:id "endian-label-forbids-leading-bom" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        xmlmedia:hasMediaType a owl:ObjectProperty .
+        xmlmedia:hasByteOrderMarkForm a owl:DatatypeProperty .
+        gufo:inheresIn a owl:ObjectProperty .
+        xmlmedia:probeEndian a xmlmedia:Utf16EndianLabelled ;
+            xmlmedia:hasMediaType xmlmedia:applicationXml .
+        xmlmedia:probeBom a xmlmedia:LeadingByteOrderMark ;
+            gufo:inheresIn xmlmedia:probeEndian ;
+            xmlmedia:hasByteOrderMarkForm "fe-ff" .
+        """ .
