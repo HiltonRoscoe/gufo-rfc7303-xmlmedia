@@ -1,0 +1,24 @@
+machine CharsetSelection /* Abstract machine for the clause 3.2 rule that a charset parameter is authoritative when no byte-order mark is present. The byte-order-mark rule is a different after-state. */
+
+sees CharsetAuthority
+
+variables
+  source /* Which source the priority has chosen. */
+
+invariants
+  @typing_source source∈Source
+
+events
+  event INITIALISATION
+  then
+  @init_source source ≔ pending
+  end
+
+  event select /* Choose the charset parameter as the authoritative source. Clause 3.2. */
+  where
+  @grd_source source=pending
+  then
+  @act_source source ≔ charset
+  end
+
+end

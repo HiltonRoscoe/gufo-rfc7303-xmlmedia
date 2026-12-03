@@ -1,0 +1,13 @@
+context Utf16Transcode /* Shallow context for transcoding a UTF-8 byte-order mark into the UTF-16 mark. Form is machine state for that mark, not an OWL enumeration. */
+
+sets
+  Form /* The mark still has UTF-8 form, or it has UTF-16 form. */
+
+constants
+  utf8
+  utf16
+
+axioms
+  @forms partition(Form,{utf8},{utf16}) /* Before the transcoding, or after it. */
+
+end

@@ -1,0 +1,37 @@
+machine Utf16Recode_flag /* When the original encoding is UTF-8 and a mark is already present, conversion into UTF-16 transcodes that mark. The concrete event strengthens the guard. */
+
+refines Utf16Recode
+
+sees Utf16Transcode
+
+variables
+  form /* Retained from Utf16Recode. */
+  asUtf16 /* The mark was transcoded to UTF-16 form. Not a second quality. */
+
+invariants
+  @typing_form form∈Form
+  @typing_flag asUtf16∈BOOL
+  @glue form=utf16⇔asUtf16=TRUE /* Gluing invariant. The UTF-16 form is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_form form ≔ utf8
+  @init_flag asUtf16 ≔ FALSE
+  end
+
+  event recode_present /* Into UTF-16, and the source is UTF-8 with a mark already present. Clause 3.3. */
+  refines recode
+  any intoUtf16 utf8WithBom
+  where
+  @grd_form form=utf8
+  @grd_into intoUtf16∈BOOL
+  @grd_target intoUtf16=TRUE
+  @grd_prior utf8WithBom∈BOOL
+  @grd_kept utf8WithBom=TRUE
+  then
+  @act_form form ≔ utf16
+  @act_flag asUtf16 ≔ TRUE
+  end
+
+end

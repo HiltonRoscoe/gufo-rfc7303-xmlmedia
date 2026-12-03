@@ -24,6 +24,20 @@ Definitions in the Turtle are original wording. `xmlmedia:specQuote` is declared
 
 When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling error. Stop when the specification text does not force the reading.
 
+## Event-B
+
+Camille text under `eventb/` is the behavioral source. The Rodin job translates it and discharges the proof obligations. A Rodin save is not committed. The job is not a required check. The ontology gate does not load `eventb/`.
+
+`eventb/bom-authority/` is the clause 3.2 rule that a leading byte-order mark is authoritative when it is present. `eventb/charset-authority/` is the rule that, with no byte-order mark, a charset parameter is authoritative when it is present. The two constraint individuals stay in the spine. Sections 8 and C.3 restate those rules.
+
+`eventb/bom-strip/`, `eventb/bom-add/`, `eventb/bom-transcode-utf16/`, and `eventb/bom-transcode-utf32/` are the clause 3.3 conversions that must remove a mark, add a mark, or transcode a UTF-8 mark. UTF-32 uses the same determined rules. The closure declares no charset or transport class, so those conditions are boolean parameters. `xmlmedia:Utf16NotEndianLabelled` and `xmlmedia:Utf16EndianLabelled` stay the roles in the spine.
+
+`eventb/charset-withhold/` is the clause 3.1 prohibition on supplying a charset parameter whose encoding is not reliably known. Supplying one when it is known is not required.
+
+`eventb/binary-transfer/` is the clause 9.1 rule that binary data on an 8-bit clean transport is base64. The other registrations repeat that encoding consideration. `eventb/http-transfer/` is the rule that a content transfer encoding is not possible on HTTP.
+
+Quoted-printable or base64 on a 7-bit transport, recommendations and optional choices, and the XPointer and XML procedures are recorded. The spine imports gUFO and markup only, so `https://hiltonroscoe.com/ns/gufo/xml#` and `https://hiltonroscoe.com/ns/gufo/xptr#` are not carriers. Classifications and the media-type restrictions stay in the spine.
+
 ## Layout
 
 ```
@@ -38,7 +52,9 @@ ontology/extracted-manifest.txt re-extraction of references/
 ontology/provisions.tsv         requirement rows from that extraction
 cq/                             competency-question catalog the gate executes
 docs/clause-map.md              clause to phase map
+eventb/                         Camille refinements and coverage rows
 tests are under src/test/java
 skills/ontology-inconsistency-triage/
+skills/eventb-spec-reading/
 ci/gate.ps1
 ```

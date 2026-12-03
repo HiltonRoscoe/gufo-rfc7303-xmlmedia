@@ -1,0 +1,76 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+
+# Clause 3.1 prohibition on an unreliable charset parameter. Not part of the reasoned ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#charset-withhold-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "RFC 7303 charset withholding Event-B coverage"@en ;
+    rdfs:comment "The clause 3.1 rule that a charset parameter is not supplied unless the encoding is reliably known. The development is eventb/charset-withhold/."@en .
+
+xmlmedia:EventB-withhold-phase-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "context" ;
+    ebcov:subject xmlmedia:CharsetParameter ;
+    ebcov:rodinComponent "CharsetSupply.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#CharsetParameter; class: Transition; claim: phase is pending or withheld. Machine state for the prohibition. The constants are not individuals of the quality."@en ;
+    rdfs:label "withhold phase Event-B coverage"@en .
+
+xmlmedia:EventB-withhold-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlmedia:CharsetParameter ;
+    ebcov:rodinComponent "CharsetWithhold.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#CharsetParameter; class: Transition; claim: phase records whether the parameter was withheld. xmlmedia:hasCharsetName stays the literal on the quality."@en ;
+    rdfs:label "withhold phase variable Event-B coverage"@en .
+
+xmlmedia:EventB-withhold a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:clauseNumber "8.8" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlmedia:CharsetParameter ;
+    ebcov:rodinComponent "CharsetWithhold.bum" ;
+    ebcov:rodinElement "withhold" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ withheld" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#CharsetParameter; class: Transition; claim: phase=pending, then phase ≔ withheld. A producer does not supply a charset parameter unless the encoding is reliably known. Supplying one when it is known is not required. Section 8 restates the prohibition and has no independent force."@en ;
+    rdfs:label "withhold Event-B coverage"@en .
+
+xmlmedia:EventB-withhold-unknown a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:clauseNumber "8.8" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:CharsetParameter ;
+    ebcov:rodinComponent "CharsetWithhold_flag.bum" ;
+    ebcov:rodinElement "withhold_unknown" ;
+    ebcov:refines "withhold" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "known∈BOOL" ;
+    ebcov:guard "known=FALSE" ;
+    ebcov:action "phase ≔ withheld" ;
+    ebcov:action "withheldCharset ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#CharsetParameter; class: Transition; claim: the encoding is not reliably known, then phase ≔ withheld. The closure declares no epistemic class, so the condition is a boolean parameter."@en ;
+    rdfs:label "withhold unknown Event-B coverage"@en .
+
+xmlmedia:EventB-withhold-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:CharsetParameter ;
+    ebcov:rodinComponent "CharsetWithhold_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#CharsetParameter; class: Transition; claim: phase=withheld exactly when withheldCharset is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "withhold gluing invariant"@en .
+
+xmlmedia:EventB-withhold-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:CharsetParameter ;
+    ebcov:rodinComponent "CharsetWithhold_flag.bum" ;
+    ebcov:rodinElement "withheldCharset" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#CharsetParameter; class: Transition; claim: withheldCharset records that the parameter was not supplied. The flag is machine state."@en ;
+    rdfs:label "withhold flag Event-B coverage"@en .

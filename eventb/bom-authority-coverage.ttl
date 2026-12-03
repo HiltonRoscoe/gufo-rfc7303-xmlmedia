@@ -1,0 +1,78 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+
+# Clause 3.2 byte-order-mark priority. Not part of the reasoned ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#bom-authority-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "RFC 7303 byte-order-mark authority Event-B coverage"@en ;
+    rdfs:comment "The clause 3.2 rule that a leading byte-order mark is authoritative when it is present. The development is eventb/bom-authority/."@en .
+
+xmlmedia:EventB-bom-source a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "BomAuthority.buc" ;
+    ebcov:rodinElement "Source" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: source is pending or bom. Machine state for the authoritative source. The constants are not the individuals of xmlmedia:EncodingAuthorityConstraint."@en ;
+    rdfs:label "BOM source Event-B coverage"@en .
+
+xmlmedia:EventB-bom-source-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "BomSelection.bum" ;
+    ebcov:rodinElement "source" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: source names the chosen encoding source. The variable is machine state. It does not reclassify xmlmedia:bomIsAuthoritative."@en ;
+    rdfs:label "BOM source variable Event-B coverage"@en .
+
+xmlmedia:EventB-bom-select a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "8.4" ;
+    ebcov:clauseNumber "8.9" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:clauseNumber "C.3" ;
+    ebcov:clauseNumber "D" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "BomSelection.bum" ;
+    ebcov:rodinElement "select" ;
+    ebcov:guard "source=pending" ;
+    ebcov:action "source ≔ bom" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: source=pending, then source ≔ bom. A leading byte-order mark is the authoritative encoding source. The presence test is the concrete event. Section 8 and appendix C restate this rule and add no after-state."@en ;
+    rdfs:label "select BOM Event-B coverage"@en .
+
+xmlmedia:EventB-bom-select-present a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "8.4" ;
+    ebcov:clauseNumber "8.9" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:clauseNumber "C.3" ;
+    ebcov:clauseNumber "D" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "BomSelection_mark.bum" ;
+    ebcov:rodinElement "select_present" ;
+    ebcov:refines "select" ;
+    ebcov:guard "source=pending" ;
+    ebcov:guard "mark∈BOOL" ;
+    ebcov:guard "mark=TRUE" ;
+    ebcov:action "source ≔ bom" ;
+    ebcov:action "bomAuthoritative ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: a leading byte-order mark is present, then source ≔ bom. The closure declares no separate presence class beyond xmlmedia:LeadingByteOrderMark, and the condition is a boolean parameter."@en ;
+    rdfs:label "present BOM Event-B coverage"@en .
+
+xmlmedia:EventB-bom-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "BomSelection_mark.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: source=bom exactly when bomAuthoritative is TRUE. source is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "BOM gluing invariant"@en .
+
+xmlmedia:EventB-bom-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "BomSelection_mark.bum" ;
+    ebcov:rodinElement "bomAuthoritative" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: bomAuthoritative records that the byte-order mark was chosen. The flag is machine state. It does not merge the two constraint individuals."@en ;
+    rdfs:label "BOM authority flag Event-B coverage"@en .

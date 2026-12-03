@@ -1,0 +1,13 @@
+context HttpTransfer /* Shallow context for the clause 9.1 statement that content transfer encoding is not possible on HTTP. Coding is machine state. */
+
+sets
+  Coding /* Transfer encoding not yet settled, or left unset. */
+
+constants
+  pending
+  plain
+
+axioms
+  @codings partition(Coding,{pending},{plain}) /* Before the HTTP constraint, or with no content transfer encoding. */
+
+end

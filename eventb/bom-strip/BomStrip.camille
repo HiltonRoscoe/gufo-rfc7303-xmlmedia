@@ -1,0 +1,13 @@
+context BomStrip /* Shallow context for the clause 3.3 removals of a leading byte-order mark. Presence is machine state for whether that mark is still leading. It is not a split of xmlmedia:LeadingByteOrderMark. */
+
+sets
+  Presence /* The mark is still leading, or it has been removed. */
+
+constants
+  present
+  absent
+
+axioms
+  @presence partition(Presence,{present},{absent}) /* Before the removal, or after it. */
+
+end

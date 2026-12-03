@@ -1,0 +1,37 @@
+machine Base64Encode_flag /* On an 8-bit clean transport, binary data must be base64. The closure declares no transport class, so both conditions are boolean parameters. */
+
+refines Base64Encode
+
+sees BinaryTransfer
+
+variables
+  coding /* Retained from Base64Encode. */
+  encoded /* Base64 was applied. Not a content-transfer-encoding class. */
+
+invariants
+  @typing_coding coding∈Coding
+  @typing_flag encoded∈BOOL
+  @glue coding=base64⇔encoded=TRUE /* Gluing invariant. The base64 phase is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_coding coding ≔ raw
+  @init_flag encoded ≔ FALSE
+  end
+
+  event encode_binary /* 8-bit clean transport of binary data. Clause 9.1. */
+  refines encode
+  any eightBit binary
+  where
+  @grd_coding coding=raw
+  @grd_eight eightBit∈BOOL
+  @grd_clean eightBit=TRUE
+  @grd_binary binary∈BOOL
+  @grd_payload binary=TRUE
+  then
+  @act_coding coding ≔ base64
+  @act_flag encoded ≔ TRUE
+  end
+
+end

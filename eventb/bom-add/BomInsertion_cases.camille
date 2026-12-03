@@ -1,0 +1,143 @@
+machine BomInsertion_cases /* Clause 3.3 requires a mark to be added on the way into unlabelled UTF-16 or UTF-32, except when a UTF-8 mark is transcoded instead. Each event strengthens the guard. */
+
+refines BomInsertion
+
+sees BomAdd
+
+variables
+  phase /* Retained from BomInsertion. */
+  added /* The leading mark was inserted. Not a second quality. */
+
+invariants
+  @typing_phase phase∈Presence
+  @typing_flag added∈BOOL
+  @glue phase=present⇔added=TRUE /* Gluing invariant. The present phase is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ absent
+  @init_flag added ≔ FALSE
+  end
+
+  event add_unlabelled /* Into UTF-16 with no charset parameter, when the source is not a UTF-8 entity that already has a mark. Clause 3.3. */
+  refines insert
+  any intoUtf16 charsetPresent utf8WithBom
+  where
+  @grd_phase phase=absent
+  @grd_into intoUtf16∈BOOL
+  @grd_target intoUtf16=TRUE
+  @grd_charset charsetPresent∈BOOL
+  @grd_nolabel charsetPresent=FALSE
+  @grd_prior utf8WithBom∈BOOL
+  @grd_clear utf8WithBom=FALSE
+  then
+  @act_phase phase ≔ present
+  @act_flag added ≔ TRUE
+  end
+
+  event add_labelled /* Into UTF-16 labelled utf-16, when the source is not a UTF-8 entity that already has a mark. Clause 3.3. */
+  refines insert
+  any labelledUtf16 utf8WithBom
+  where
+  @grd_phase phase=absent
+  @grd_label labelledUtf16∈BOOL
+  @grd_utf16 labelledUtf16=TRUE
+  @grd_prior utf8WithBom∈BOOL
+  @grd_clear utf8WithBom=FALSE
+  then
+  @act_phase phase ≔ present
+  @act_flag added ≔ TRUE
+  end
+
+  event add_from_endian_unlabelled /* From utf-16le or utf-16be into unlabelled UTF-16, add the mark. Clause 3.3. */
+  refines insert
+  any fromEndian intoUtf16 charsetPresent
+  where
+  @grd_phase phase=absent
+  @grd_from fromEndian∈BOOL
+  @grd_endian fromEndian=TRUE
+  @grd_into intoUtf16∈BOOL
+  @grd_target intoUtf16=TRUE
+  @grd_charset charsetPresent∈BOOL
+  @grd_nolabel charsetPresent=FALSE
+  then
+  @act_phase phase ≔ present
+  @act_flag added ≔ TRUE
+  end
+
+  event add_from_endian_labelled /* From utf-16le or utf-16be into charset utf-16, add the mark. Clause 3.3. */
+  refines insert
+  any fromEndian labelledUtf16
+  where
+  @grd_phase phase=absent
+  @grd_from fromEndian∈BOOL
+  @grd_endian fromEndian=TRUE
+  @grd_label labelledUtf16∈BOOL
+  @grd_utf16 labelledUtf16=TRUE
+  then
+  @act_phase phase ≔ present
+  @act_flag added ≔ TRUE
+  end
+
+  event add_utf32_unlabelled /* The same insertion into unlabelled UTF-32. Clause 3.3. */
+  refines insert
+  any intoUtf32 charsetPresent utf8WithBom
+  where
+  @grd_phase phase=absent
+  @grd_into intoUtf32∈BOOL
+  @grd_target intoUtf32=TRUE
+  @grd_charset charsetPresent∈BOOL
+  @grd_nolabel charsetPresent=FALSE
+  @grd_prior utf8WithBom∈BOOL
+  @grd_clear utf8WithBom=FALSE
+  then
+  @act_phase phase ≔ present
+  @act_flag added ≔ TRUE
+  end
+
+  event add_utf32_labelled /* The same insertion into charset utf-32. Clause 3.3. */
+  refines insert
+  any labelledUtf32 utf8WithBom
+  where
+  @grd_phase phase=absent
+  @grd_label labelledUtf32∈BOOL
+  @grd_utf32 labelledUtf32=TRUE
+  @grd_prior utf8WithBom∈BOOL
+  @grd_clear utf8WithBom=FALSE
+  then
+  @act_phase phase ≔ present
+  @act_flag added ≔ TRUE
+  end
+
+  event add_from_utf32_endian_unlabelled /* From utf-32le or utf-32be into unlabelled UTF-32, add the mark. Clause 3.3. */
+  refines insert
+  any fromEndian intoUtf32 charsetPresent
+  where
+  @grd_phase phase=absent
+  @grd_from fromEndian∈BOOL
+  @grd_endian fromEndian=TRUE
+  @grd_into intoUtf32∈BOOL
+  @grd_target intoUtf32=TRUE
+  @grd_charset charsetPresent∈BOOL
+  @grd_nolabel charsetPresent=FALSE
+  then
+  @act_phase phase ≔ present
+  @act_flag added ≔ TRUE
+  end
+
+  event add_from_utf32_endian_labelled /* From utf-32le or utf-32be into charset utf-32, add the mark. Clause 3.3. */
+  refines insert
+  any fromEndian labelledUtf32
+  where
+  @grd_phase phase=absent
+  @grd_from fromEndian∈BOOL
+  @grd_endian fromEndian=TRUE
+  @grd_label labelledUtf32∈BOOL
+  @grd_utf32 labelledUtf32=TRUE
+  then
+  @act_phase phase ≔ present
+  @act_flag added ≔ TRUE
+  end
+
+end

@@ -1,0 +1,24 @@
+machine BomRemoval /* Abstract machine for a clause 3.3 conversion that must remove a leading byte-order mark. Each determined source and target is a concrete event. */
+
+sees BomStrip
+
+variables
+  phase /* Whether a leading byte-order mark is still present. */
+
+invariants
+  @typing_phase phase∈Presence
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ present
+  end
+
+  event strip /* Remove the leading byte-order mark. Clause 3.3. */
+  where
+  @grd_phase phase=present
+  then
+  @act_phase phase ≔ absent
+  end
+
+end
