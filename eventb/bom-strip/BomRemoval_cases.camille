@@ -1,0 +1,121 @@
+machine BomRemoval_cases /* Clause 3.3 requires the mark to be removed before several conversions. Each event strengthens the guard. The UTF-16 roles stay disjoint in the ontology. */
+
+refines BomRemoval
+
+sees BomStrip
+
+variables
+  phase /* Retained from BomRemoval. */
+  stripped /* The leading mark was removed. Not a second quality. */
+
+invariants
+  @typing_phase phase∈Presence
+  @typing_flag stripped∈BOOL
+  @glue phase=absent⇔stripped=TRUE /* Gluing invariant. The absent phase is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ present
+  @init_flag stripped ≔ FALSE
+  end
+
+  event strip_utf16_out /* From UTF-16 to an encoding other than UTF-8, remove the mark before conversion. Clause 3.3. */
+  refines strip
+  any fromUtf16 toUtf8
+  where
+  @grd_phase phase=present
+  @grd_from fromUtf16∈BOOL
+  @grd_utf16 fromUtf16=TRUE
+  @grd_to toUtf8∈BOOL
+  @grd_other toUtf8=FALSE
+  then
+  @act_phase phase ≔ absent
+  @act_flag stripped ≔ TRUE
+  end
+
+  event strip_utf8_out /* From UTF-8 to an encoding other than UTF-16, remove the mark if it is present. Clause 3.3. */
+  refines strip
+  any fromUtf8 toUtf16
+  where
+  @grd_phase phase=present
+  @grd_from fromUtf8∈BOOL
+  @grd_utf8 fromUtf8=TRUE
+  @grd_to toUtf16∈BOOL
+  @grd_other toUtf16=FALSE
+  then
+  @act_phase phase ≔ absent
+  @act_flag stripped ≔ TRUE
+  end
+
+  event strip_utf8_endian /* From UTF-8 to utf-16be or utf-16le, remove the mark if it is present. Clause 3.3. */
+  refines strip
+  any fromUtf8 toUtf16Endian
+  where
+  @grd_phase phase=present
+  @grd_from fromUtf8∈BOOL
+  @grd_utf8 fromUtf8=TRUE
+  @grd_to toUtf16Endian∈BOOL
+  @grd_endian toUtf16Endian=TRUE
+  then
+  @act_phase phase ≔ absent
+  @act_flag stripped ≔ TRUE
+  end
+
+  event strip_utf16_endian /* From unlabelled UTF-16 or charset utf-16 to utf-16be or utf-16le, remove the mark if it is present. Clause 3.3. */
+  refines strip
+  any fromUtf16 toUtf16Endian
+  where
+  @grd_phase phase=present
+  @grd_from fromUtf16∈BOOL
+  @grd_utf16 fromUtf16=TRUE
+  @grd_to toUtf16Endian∈BOOL
+  @grd_endian toUtf16Endian=TRUE
+  then
+  @act_phase phase ≔ absent
+  @act_flag stripped ≔ TRUE
+  end
+
+  event strip_utf32_out /* The same removal when leaving UTF-32 for an encoding other than UTF-8. Clause 3.3. */
+  refines strip
+  any fromUtf32 toUtf8
+  where
+  @grd_phase phase=present
+  @grd_from fromUtf32∈BOOL
+  @grd_utf32 fromUtf32=TRUE
+  @grd_to toUtf8∈BOOL
+  @grd_other toUtf8=FALSE
+  then
+  @act_phase phase ≔ absent
+  @act_flag stripped ≔ TRUE
+  end
+
+  event strip_utf8_utf32endian /* From UTF-8 to utf-32be or utf-32le, remove the mark if it is present. Clause 3.3. */
+  refines strip
+  any fromUtf8 toUtf32Endian
+  where
+  @grd_phase phase=present
+  @grd_from fromUtf8∈BOOL
+  @grd_utf8 fromUtf8=TRUE
+  @grd_to toUtf32Endian∈BOOL
+  @grd_endian toUtf32Endian=TRUE
+  then
+  @act_phase phase ≔ absent
+  @act_flag stripped ≔ TRUE
+  end
+
+  event strip_utf32_endian /* From unlabelled UTF-32 to utf-32be or utf-32le, remove the mark if it is present. Clause 3.3. */
+  refines strip
+  any fromUtf32 toUtf32Endian
+  where
+  @grd_phase phase=present
+  @grd_from fromUtf32∈BOOL
+  @grd_utf32 fromUtf32=TRUE
+  @grd_to toUtf32Endian∈BOOL
+  @grd_endian toUtf32Endian=TRUE
+  then
+  @act_phase phase ≔ absent
+  @act_flag stripped ≔ TRUE
+  end
+
+end

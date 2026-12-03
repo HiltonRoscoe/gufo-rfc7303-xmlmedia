@@ -1,0 +1,24 @@
+machine HttpPlain /* Abstract machine for the clause 9.1 rule that HTTP cannot carry a content transfer encoding. Other binary-clean transports only say that encoding is unnecessary. */
+
+sees HttpTransfer
+
+variables
+  coding /* Whether a content transfer encoding is left unset. */
+
+invariants
+  @typing_coding coding∈Coding
+
+events
+  event INITIALISATION
+  then
+  @init_coding coding ≔ pending
+  end
+
+  event leave_plain /* Leave the entity without a content transfer encoding. Clause 9.1. */
+  where
+  @grd_coding coding=pending
+  then
+  @act_coding coding ≔ plain
+  end
+
+end

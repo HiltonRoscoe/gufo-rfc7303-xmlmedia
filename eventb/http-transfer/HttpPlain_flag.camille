@@ -1,0 +1,35 @@
+machine HttpPlain_flag /* For HTTP, a content transfer encoding is not possible. The closure declares no HTTP class, so the transport is a boolean parameter. */
+
+refines HttpPlain
+
+sees HttpTransfer
+
+variables
+  coding /* Retained from HttpPlain. */
+  plainOnHttp /* The entity was left without a content transfer encoding on HTTP. */
+
+invariants
+  @typing_coding coding∈Coding
+  @typing_flag plainOnHttp∈BOOL
+  @glue coding=plain⇔plainOnHttp=TRUE /* Gluing invariant. The plain phase is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_coding coding ≔ pending
+  @init_flag plainOnHttp ≔ FALSE
+  end
+
+  event leave_http /* The transport is HTTP. Clause 9.1. */
+  refines leave_plain
+  any http
+  where
+  @grd_coding coding=pending
+  @grd_http http∈BOOL
+  @grd_transport http=TRUE
+  then
+  @act_coding coding ≔ plain
+  @act_flag plainOnHttp ≔ TRUE
+  end
+
+end

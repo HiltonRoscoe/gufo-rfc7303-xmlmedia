@@ -1,0 +1,13 @@
+context Utf32Transcode /* Shallow context for transcoding a UTF-8 byte-order mark into the UTF-32 mark. Form is machine state. Clause 3.3 applies the UTF-16 transcoding rule to UTF-32. */
+
+sets
+  Form /* The mark still has UTF-8 form, or it has UTF-32 form. */
+
+constants
+  utf8
+  utf32
+
+axioms
+  @forms partition(Form,{utf8},{utf32}) /* Before the transcoding, or after it. */
+
+end

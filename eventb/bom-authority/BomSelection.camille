@@ -1,0 +1,24 @@
+machine BomSelection /* Abstract machine for the clause 3.2 rule that a leading byte-order mark, when present, is the authoritative encoding source. The charset rule is a different after-state. */
+
+sees BomAuthority
+
+variables
+  source /* Which source the priority has chosen. */
+
+invariants
+  @typing_source source∈Source
+
+events
+  event INITIALISATION
+  then
+  @init_source source ≔ pending
+  end
+
+  event select /* Choose the byte-order mark as the authoritative source. Clause 3.2. */
+  where
+  @grd_source source=pending
+  then
+  @act_source source ≔ bom
+  end
+
+end

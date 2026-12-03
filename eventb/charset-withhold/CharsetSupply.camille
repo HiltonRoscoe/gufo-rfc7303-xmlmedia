@@ -1,0 +1,13 @@
+context CharsetSupply /* Shallow context for the clause 3.1 prohibition on supplying a charset parameter whose encoding is not reliably known. Phase is machine state. It is not a second charset class. */
+
+sets
+  Phase /* The parameter has not been withheld, or it has. */
+
+constants
+  pending
+  withheld
+
+axioms
+  @phases partition(Phase,{pending},{withheld}) /* Before the prohibition applies, or after the parameter is withheld. */
+
+end

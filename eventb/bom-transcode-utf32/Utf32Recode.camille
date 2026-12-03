@@ -1,0 +1,24 @@
+machine Utf32Recode /* Abstract machine for the clause 3.3 UTF-32 case of the UTF-16 transcoding rule. The after-state is the UTF-32 mark, not the UTF-16 mark. */
+
+sees Utf32Transcode
+
+variables
+  form /* Which encoding form the leading mark has. */
+
+invariants
+  @typing_form form∈Form
+
+events
+  event INITIALISATION
+  then
+  @init_form form ≔ utf8
+  end
+
+  event recode /* Transcode the mark into the UTF-32 mark. Clause 3.3. */
+  where
+  @grd_form form=utf8
+  then
+  @act_form form ≔ utf32
+  end
+
+end

@@ -1,0 +1,13 @@
+context BinaryTransfer /* Shallow context for the clause 9.1 rule that binary data on an 8-bit clean transport is base64. Coding is machine state. The closure declares no content-transfer-encoding class. */
+
+sets
+  Coding /* Not yet base64, or base64. */
+
+constants
+  raw
+  base64
+
+axioms
+  @codings partition(Coding,{raw},{base64}) /* Before the required encoding, or after it. */
+
+end

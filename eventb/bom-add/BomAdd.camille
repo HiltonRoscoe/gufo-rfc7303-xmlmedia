@@ -1,0 +1,13 @@
+context BomAdd /* Shallow context for the clause 3.3 insertions of a leading byte-order mark. Presence is machine state. The mark class stays xmlmedia:LeadingByteOrderMark. */
+
+sets
+  Presence /* The mark is not yet leading, or it has been added. */
+
+constants
+  absent
+  present
+
+axioms
+  @presence partition(Presence,{absent},{present}) /* Before the insertion, or after it. */
+
+end

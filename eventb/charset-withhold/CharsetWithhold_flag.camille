@@ -1,0 +1,35 @@
+machine CharsetWithhold_flag /* The prohibition applies when the encoding is not reliably known. The closure declares no epistemic class, so that condition is a boolean parameter. */
+
+refines CharsetWithhold
+
+sees CharsetSupply
+
+variables
+  phase /* Retained from CharsetWithhold. */
+  withheldCharset /* The parameter was withheld. Not a second quality. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag withheldCharset∈BOOL
+  @glue phase=withheld⇔withheldCharset=TRUE /* Gluing invariant. The withheld phase is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag withheldCharset ≔ FALSE
+  end
+
+  event withhold_unknown /* The encoding is not reliably known, so the charset parameter is not supplied. Clause 3.1. */
+  refines withhold
+  any known
+  where
+  @grd_phase phase=pending
+  @grd_known known∈BOOL
+  @grd_unknown known=FALSE
+  then
+  @act_phase phase ≔ withheld
+  @act_flag withheldCharset ≔ TRUE
+  end
+
+end

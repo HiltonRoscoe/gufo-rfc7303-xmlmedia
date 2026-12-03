@@ -1,0 +1,204 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+
+# Clause 3.3 insertions of a leading byte-order mark. Not part of the reasoned ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#bom-add-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "RFC 7303 byte-order-mark insertion Event-B coverage"@en ;
+    rdfs:comment "The clause 3.3 conversions that must add a leading byte-order mark. The development is eventb/bom-add/."@en .
+
+xmlmedia:EventB-add-presence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "context" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomAdd.buc" ;
+    ebcov:rodinElement "Presence" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: phase is absent or present. Machine state for whether the mark has been added. The constants are not individuals of that class."@en ;
+    rdfs:label "add presence Event-B coverage"@en .
+
+xmlmedia:EventB-add-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomInsertion.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: phase records whether the mark has been added. The variable is not xmlmedia:hasByteOrderMarkForm."@en ;
+    rdfs:label "add phase Event-B coverage"@en .
+
+xmlmedia:EventB-insert a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomInsertion.bum" ;
+    ebcov:rodinElement "insert" ;
+    ebcov:guard "phase=absent" ;
+    ebcov:action "phase ≔ present" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: phase=absent, then phase ≔ present. A required conversion adds the leading mark. A UTF-8 mark that is transcoded is not this after-state."@en ;
+    rdfs:label "insert Event-B coverage"@en .
+
+xmlmedia:EventB-add-unlabelled a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomInsertion_cases.bum" ;
+    ebcov:rodinElement "add_unlabelled" ;
+    ebcov:refines "insert" ;
+    ebcov:guard "phase=absent" ;
+    ebcov:guard "intoUtf16∈BOOL" ;
+    ebcov:guard "intoUtf16=TRUE" ;
+    ebcov:guard "charsetPresent∈BOOL" ;
+    ebcov:guard "charsetPresent=FALSE" ;
+    ebcov:guard "utf8WithBom∈BOOL" ;
+    ebcov:guard "utf8WithBom=FALSE" ;
+    ebcov:action "phase ≔ present" ;
+    ebcov:action "added ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: into unlabelled UTF-16, and the source is not UTF-8 with a mark already present, then phase ≔ present."@en ;
+    rdfs:label "add unlabelled UTF-16 Event-B coverage"@en .
+
+xmlmedia:EventB-add-labelled a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomInsertion_cases.bum" ;
+    ebcov:rodinElement "add_labelled" ;
+    ebcov:refines "insert" ;
+    ebcov:guard "phase=absent" ;
+    ebcov:guard "labelledUtf16∈BOOL" ;
+    ebcov:guard "labelledUtf16=TRUE" ;
+    ebcov:guard "utf8WithBom∈BOOL" ;
+    ebcov:guard "utf8WithBom=FALSE" ;
+    ebcov:action "phase ≔ present" ;
+    ebcov:action "added ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: into charset utf-16, and the source is not UTF-8 with a mark already present, then phase ≔ present."@en ;
+    rdfs:label "add labelled UTF-16 Event-B coverage"@en .
+
+xmlmedia:EventB-add-from-endian-unlabelled a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomInsertion_cases.bum" ;
+    ebcov:rodinElement "add_from_endian_unlabelled" ;
+    ebcov:refines "insert" ;
+    ebcov:guard "phase=absent" ;
+    ebcov:guard "fromEndian∈BOOL" ;
+    ebcov:guard "fromEndian=TRUE" ;
+    ebcov:guard "intoUtf16∈BOOL" ;
+    ebcov:guard "intoUtf16=TRUE" ;
+    ebcov:guard "charsetPresent∈BOOL" ;
+    ebcov:guard "charsetPresent=FALSE" ;
+    ebcov:action "phase ≔ present" ;
+    ebcov:action "added ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: from utf-16le or utf-16be into unlabelled UTF-16, then phase ≔ present. xmlmedia:Utf16EndianLabelled stays the role that has no mark before the conversion."@en ;
+    rdfs:label "add from endian to unlabelled Event-B coverage"@en .
+
+xmlmedia:EventB-add-from-endian-labelled a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomInsertion_cases.bum" ;
+    ebcov:rodinElement "add_from_endian_labelled" ;
+    ebcov:refines "insert" ;
+    ebcov:guard "phase=absent" ;
+    ebcov:guard "fromEndian∈BOOL" ;
+    ebcov:guard "fromEndian=TRUE" ;
+    ebcov:guard "labelledUtf16∈BOOL" ;
+    ebcov:guard "labelledUtf16=TRUE" ;
+    ebcov:action "phase ≔ present" ;
+    ebcov:action "added ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: from utf-16le or utf-16be into charset utf-16, then phase ≔ present."@en ;
+    rdfs:label "add from endian to labelled Event-B coverage"@en .
+
+xmlmedia:EventB-add-utf32-unlabelled a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomInsertion_cases.bum" ;
+    ebcov:rodinElement "add_utf32_unlabelled" ;
+    ebcov:refines "insert" ;
+    ebcov:guard "phase=absent" ;
+    ebcov:guard "intoUtf32∈BOOL" ;
+    ebcov:guard "intoUtf32=TRUE" ;
+    ebcov:guard "charsetPresent∈BOOL" ;
+    ebcov:guard "charsetPresent=FALSE" ;
+    ebcov:guard "utf8WithBom∈BOOL" ;
+    ebcov:guard "utf8WithBom=FALSE" ;
+    ebcov:action "phase ≔ present" ;
+    ebcov:action "added ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: into unlabelled UTF-32, and the source is not UTF-8 with a mark already present, then phase ≔ present. Clause 3.3 applies the UTF-16 insertion to UTF-32."@en ;
+    rdfs:label "add unlabelled UTF-32 Event-B coverage"@en .
+
+xmlmedia:EventB-add-utf32-labelled a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomInsertion_cases.bum" ;
+    ebcov:rodinElement "add_utf32_labelled" ;
+    ebcov:refines "insert" ;
+    ebcov:guard "phase=absent" ;
+    ebcov:guard "labelledUtf32∈BOOL" ;
+    ebcov:guard "labelledUtf32=TRUE" ;
+    ebcov:guard "utf8WithBom∈BOOL" ;
+    ebcov:guard "utf8WithBom=FALSE" ;
+    ebcov:action "phase ≔ present" ;
+    ebcov:action "added ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: into charset utf-32, and the source is not UTF-8 with a mark already present, then phase ≔ present."@en ;
+    rdfs:label "add labelled UTF-32 Event-B coverage"@en .
+
+xmlmedia:EventB-add-from-utf32-endian-unlabelled a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomInsertion_cases.bum" ;
+    ebcov:rodinElement "add_from_utf32_endian_unlabelled" ;
+    ebcov:refines "insert" ;
+    ebcov:guard "phase=absent" ;
+    ebcov:guard "fromEndian∈BOOL" ;
+    ebcov:guard "fromEndian=TRUE" ;
+    ebcov:guard "intoUtf32∈BOOL" ;
+    ebcov:guard "intoUtf32=TRUE" ;
+    ebcov:guard "charsetPresent∈BOOL" ;
+    ebcov:guard "charsetPresent=FALSE" ;
+    ebcov:action "phase ≔ present" ;
+    ebcov:action "added ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: from utf-32le or utf-32be into unlabelled UTF-32, then phase ≔ present."@en ;
+    rdfs:label "add from UTF-32 endian to unlabelled Event-B coverage"@en .
+
+xmlmedia:EventB-add-from-utf32-endian-labelled a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomInsertion_cases.bum" ;
+    ebcov:rodinElement "add_from_utf32_endian_labelled" ;
+    ebcov:refines "insert" ;
+    ebcov:guard "phase=absent" ;
+    ebcov:guard "fromEndian∈BOOL" ;
+    ebcov:guard "fromEndian=TRUE" ;
+    ebcov:guard "labelledUtf32∈BOOL" ;
+    ebcov:guard "labelledUtf32=TRUE" ;
+    ebcov:action "phase ≔ present" ;
+    ebcov:action "added ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: from utf-32le or utf-32be into charset utf-32, then phase ≔ present."@en ;
+    rdfs:label "add from UTF-32 endian to labelled Event-B coverage"@en .
+
+xmlmedia:EventB-add-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomInsertion_cases.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: phase=present exactly when added is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "add gluing invariant"@en .
+
+xmlmedia:EventB-add-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomInsertion_cases.bum" ;
+    ebcov:rodinElement "added" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: added records that the mark was inserted. The flag is machine state."@en ;
+    rdfs:label "add flag Event-B coverage"@en .
