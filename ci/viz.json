@@ -1,0 +1,7 @@
+{
+  "title": "gufo-rfc7303-xmlmedia",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl"
+  }
+}
