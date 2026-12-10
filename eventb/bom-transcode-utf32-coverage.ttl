@@ -1,0 +1,76 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+
+# Clause 3.3 transcoding of a UTF-8 mark into the UTF-32 mark. Not part of the reasoned ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#bom-transcode-utf32-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "RFC 7303 UTF-32 mark transcoding Event-B coverage"@en ;
+    rdfs:comment "The clause 3.3 UTF-32 case of the UTF-16 transcoding rule. The development is eventb/bom-transcode-utf32/."@en .
+
+xmlmedia:EventB-utf32-form a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "context" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "Utf32Transcode.buc" ;
+    ebcov:rodinElement "Form" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: form is utf8 or utf32. Machine state for the mark being transcoded into UTF-32. The constants are not an enumeration of the datatype property."@en ;
+    rdfs:label "UTF-32 form Event-B coverage"@en .
+
+xmlmedia:EventB-utf32-form-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "Utf32Recode.bum" ;
+    ebcov:rodinElement "form" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: form names the mark being transcoded. The variable is machine state."@en ;
+    rdfs:label "UTF-32 form variable Event-B coverage"@en .
+
+xmlmedia:EventB-utf32-recode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "Utf32Recode.bum" ;
+    ebcov:rodinElement "recode" ;
+    ebcov:guard "form=utf8" ;
+    ebcov:action "form ≔ utf32" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: form=utf8, then form ≔ utf32. Clause 3.3 applies the UTF-16 transcoding rule, and the after-state is the UTF-32 mark."@en ;
+    rdfs:label "recode UTF-32 Event-B coverage"@en .
+
+xmlmedia:EventB-utf32-recode-present a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "Utf32Recode_flag.bum" ;
+    ebcov:rodinElement "recode_present" ;
+    ebcov:refines "recode" ;
+    ebcov:guard "form=utf8" ;
+    ebcov:guard "intoUtf32∈BOOL" ;
+    ebcov:guard "intoUtf32=TRUE" ;
+    ebcov:guard "utf8WithBom∈BOOL" ;
+    ebcov:guard "utf8WithBom=TRUE" ;
+    ebcov:action "form ≔ utf32" ;
+    ebcov:action "asUtf32 ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: into UTF-32 from UTF-8 with a mark already present, then form ≔ utf32. The appropriate mark is the UTF-32 mark."@en ;
+    rdfs:label "recode present UTF-32 Event-B coverage"@en .
+
+xmlmedia:EventB-utf32-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "Utf32Recode_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: form=utf32 exactly when asUtf32 is TRUE. form is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "UTF-32 transcode gluing invariant"@en .
+
+xmlmedia:EventB-utf32-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "Utf32Recode_flag.bum" ;
+    ebcov:rodinElement "asUtf32" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: asUtf32 records the transcoded UTF-32 mark. The flag is machine state."@en ;
+    rdfs:label "UTF-32 transcode flag Event-B coverage"@en .

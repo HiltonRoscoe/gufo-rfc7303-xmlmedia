@@ -1,0 +1,24 @@
+machine BomInsertion /* Abstract machine for a clause 3.3 conversion that must add a leading byte-order mark. Transcoding a mark that is already present is a different after-state. */
+
+sees BomAdd
+
+variables
+  phase /* Whether a leading byte-order mark is present. */
+
+invariants
+  @typing_phase phase∈Presence
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ absent
+  end
+
+  event insert /* Add the leading byte-order mark. Clause 3.3. */
+  where
+  @grd_phase phase=absent
+  then
+  @act_phase phase ≔ present
+  end
+
+end

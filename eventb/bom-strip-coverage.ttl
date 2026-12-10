@@ -1,0 +1,179 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+
+# Clause 3.3 removals of a leading byte-order mark. Not part of the reasoned ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#bom-strip-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "RFC 7303 byte-order-mark removal Event-B coverage"@en ;
+    rdfs:comment "The clause 3.3 conversions that must remove a leading byte-order mark. The development is eventb/bom-strip/."@en .
+
+xmlmedia:EventB-strip-presence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "context" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomStrip.buc" ;
+    ebcov:rodinElement "Presence" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: phase is present or absent. Machine state for whether the mark is still leading. The constants are not individuals of that class."@en ;
+    rdfs:label "strip presence Event-B coverage"@en .
+
+xmlmedia:EventB-strip-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomRemoval.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: phase records whether the mark is still leading. The variable is not a second quality and is not xmlmedia:hasByteOrderMarkForm."@en ;
+    rdfs:label "strip phase Event-B coverage"@en .
+
+xmlmedia:EventB-strip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomRemoval.bum" ;
+    ebcov:rodinElement "strip" ;
+    ebcov:guard "phase=present" ;
+    ebcov:action "phase ≔ absent" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: phase=present, then phase ≔ absent. A required conversion removes the leading mark. The source and target of each conversion are the concrete events."@en ;
+    rdfs:label "strip Event-B coverage"@en .
+
+xmlmedia:EventB-strip-utf16-out a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomRemoval_cases.bum" ;
+    ebcov:rodinElement "strip_utf16_out" ;
+    ebcov:refines "strip" ;
+    ebcov:guard "phase=present" ;
+    ebcov:guard "fromUtf16∈BOOL" ;
+    ebcov:guard "fromUtf16=TRUE" ;
+    ebcov:guard "toUtf8∈BOOL" ;
+    ebcov:guard "toUtf8=FALSE" ;
+    ebcov:action "phase ≔ absent" ;
+    ebcov:action "stripped ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: from UTF-16 to an encoding other than UTF-8, then phase ≔ absent. The encodings are boolean parameters. The closure does not import a charset ontology."@en ;
+    rdfs:label "strip leaving UTF-16 Event-B coverage"@en .
+
+xmlmedia:EventB-strip-utf8-out a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomRemoval_cases.bum" ;
+    ebcov:rodinElement "strip_utf8_out" ;
+    ebcov:refines "strip" ;
+    ebcov:guard "phase=present" ;
+    ebcov:guard "fromUtf8∈BOOL" ;
+    ebcov:guard "fromUtf8=TRUE" ;
+    ebcov:guard "toUtf16∈BOOL" ;
+    ebcov:guard "toUtf16=FALSE" ;
+    ebcov:action "phase ≔ absent" ;
+    ebcov:action "stripped ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: from UTF-8 to an encoding other than UTF-16, then phase ≔ absent. The mark is removed only when it is present, which is the phase guard."@en ;
+    rdfs:label "strip leaving UTF-8 Event-B coverage"@en .
+
+xmlmedia:EventB-strip-utf8-endian a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomRemoval_cases.bum" ;
+    ebcov:rodinElement "strip_utf8_endian" ;
+    ebcov:refines "strip" ;
+    ebcov:guard "phase=present" ;
+    ebcov:guard "fromUtf8∈BOOL" ;
+    ebcov:guard "fromUtf8=TRUE" ;
+    ebcov:guard "toUtf16Endian∈BOOL" ;
+    ebcov:guard "toUtf16Endian=TRUE" ;
+    ebcov:action "phase ≔ absent" ;
+    ebcov:action "stripped ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: from UTF-8 to utf-16be or utf-16le, then phase ≔ absent. Those labels are one boolean parameter, not a copied enumeration."@en ;
+    rdfs:label "strip UTF-8 to endian UTF-16 Event-B coverage"@en .
+
+xmlmedia:EventB-strip-utf16-endian a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomRemoval_cases.bum" ;
+    ebcov:rodinElement "strip_utf16_endian" ;
+    ebcov:refines "strip" ;
+    ebcov:guard "phase=present" ;
+    ebcov:guard "fromUtf16∈BOOL" ;
+    ebcov:guard "fromUtf16=TRUE" ;
+    ebcov:guard "toUtf16Endian∈BOOL" ;
+    ebcov:guard "toUtf16Endian=TRUE" ;
+    ebcov:action "phase ≔ absent" ;
+    ebcov:action "stripped ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: from unlabelled UTF-16 or charset utf-16 to an endian label, then phase ≔ absent. xmlmedia:Utf16NotEndianLabelled stays a role."@en ;
+    rdfs:label "strip UTF-16 to endian Event-B coverage"@en .
+
+xmlmedia:EventB-strip-utf32-out a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomRemoval_cases.bum" ;
+    ebcov:rodinElement "strip_utf32_out" ;
+    ebcov:refines "strip" ;
+    ebcov:guard "phase=present" ;
+    ebcov:guard "fromUtf32∈BOOL" ;
+    ebcov:guard "fromUtf32=TRUE" ;
+    ebcov:guard "toUtf8∈BOOL" ;
+    ebcov:guard "toUtf8=FALSE" ;
+    ebcov:action "phase ≔ absent" ;
+    ebcov:action "stripped ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: from UTF-32 to an encoding other than UTF-8, then phase ≔ absent. Clause 3.3 applies the UTF-16 removal to UTF-32."@en ;
+    rdfs:label "strip leaving UTF-32 Event-B coverage"@en .
+
+xmlmedia:EventB-strip-utf8-utf32endian a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomRemoval_cases.bum" ;
+    ebcov:rodinElement "strip_utf8_utf32endian" ;
+    ebcov:refines "strip" ;
+    ebcov:guard "phase=present" ;
+    ebcov:guard "fromUtf8∈BOOL" ;
+    ebcov:guard "fromUtf8=TRUE" ;
+    ebcov:guard "toUtf32Endian∈BOOL" ;
+    ebcov:guard "toUtf32Endian=TRUE" ;
+    ebcov:action "phase ≔ absent" ;
+    ebcov:action "stripped ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: from UTF-8 to utf-32be or utf-32le, then phase ≔ absent. The same endian removal that clause 3.3 states for UTF-16."@en ;
+    rdfs:label "strip UTF-8 to endian UTF-32 Event-B coverage"@en .
+
+xmlmedia:EventB-strip-utf32-endian a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomRemoval_cases.bum" ;
+    ebcov:rodinElement "strip_utf32_endian" ;
+    ebcov:refines "strip" ;
+    ebcov:guard "phase=present" ;
+    ebcov:guard "fromUtf32∈BOOL" ;
+    ebcov:guard "fromUtf32=TRUE" ;
+    ebcov:guard "toUtf32Endian∈BOOL" ;
+    ebcov:guard "toUtf32Endian=TRUE" ;
+    ebcov:action "phase ≔ absent" ;
+    ebcov:action "stripped ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: from unlabelled UTF-32 to utf-32be or utf-32le, then phase ≔ absent. Clause 3.3 applies that UTF-16 removal to UTF-32."@en ;
+    rdfs:label "strip UTF-32 to endian Event-B coverage"@en .
+
+xmlmedia:EventB-strip-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomRemoval_cases.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: phase=absent exactly when stripped is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "strip gluing invariant"@en .
+
+xmlmedia:EventB-strip-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "BomRemoval_cases.bum" ;
+    ebcov:rodinElement "stripped" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: stripped records that the mark was removed. The flag is machine state. It does not split xmlmedia:Utf16NotEndianLabelled from xmlmedia:Utf16EndianLabelled."@en ;
+    rdfs:label "strip flag Event-B coverage"@en .

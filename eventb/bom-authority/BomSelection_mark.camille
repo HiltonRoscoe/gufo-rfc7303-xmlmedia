@@ -1,0 +1,35 @@
+machine BomSelection_mark /* A leading byte-order mark is authoritative when it is present. The concrete event strengthens the guard. xmlmedia:bomIsAuthoritative stays a constraint individual. */
+
+refines BomSelection
+
+sees BomAuthority
+
+variables
+  source /* Retained from BomSelection. */
+  bomAuthoritative /* The byte-order mark was chosen. Not a second constraint. */
+
+invariants
+  @typing_source source∈Source
+  @typing_flag bomAuthoritative∈BOOL
+  @glue source=bom⇔bomAuthoritative=TRUE /* Gluing invariant. The byte-order-mark phase is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_source source ≔ pending
+  @init_flag bomAuthoritative ≔ FALSE
+  end
+
+  event select_present /* A leading byte-order mark is authoritative when it is present. Clause 3.2. */
+  refines select
+  any mark
+  where
+  @grd_source source=pending
+  @grd_mark mark∈BOOL
+  @grd_present mark=TRUE
+  then
+  @act_source source ≔ bom
+  @act_flag bomAuthoritative ≔ TRUE
+  end
+
+end

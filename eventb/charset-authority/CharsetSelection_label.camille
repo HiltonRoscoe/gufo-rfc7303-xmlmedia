@@ -1,0 +1,37 @@
+machine CharsetSelection_label /* With no byte-order mark, a charset parameter is authoritative when it is present. The concrete event strengthens the guard. xmlmedia:charsetIsAuthoritativeAbsentBom stays a constraint individual. */
+
+refines CharsetSelection
+
+sees CharsetAuthority
+
+variables
+  source /* Retained from CharsetSelection. */
+  charsetAuthoritative /* The charset parameter was chosen. Not a second constraint. */
+
+invariants
+  @typing_source source∈Source
+  @typing_flag charsetAuthoritative∈BOOL
+  @glue source=charset⇔charsetAuthoritative=TRUE /* Gluing invariant. The charset phase is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_source source ≔ pending
+  @init_flag charsetAuthoritative ≔ FALSE
+  end
+
+  event select_labelled /* No byte-order mark, and a charset parameter is present. Clause 3.2. */
+  refines select
+  any mark label
+  where
+  @grd_source source=pending
+  @grd_mark mark∈BOOL
+  @grd_absent mark=FALSE
+  @grd_label label∈BOOL
+  @grd_present label=TRUE
+  then
+  @act_source source ≔ charset
+  @act_flag charsetAuthoritative ≔ TRUE
+  end
+
+end

@@ -1,0 +1,509 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+
+# Sentences of RFC 7303 that this refinement does not put in a machine.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. Sentences discharged under eventb/ are not repeated.
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "RFC 7303 Event-B sentences left out of the machines"@en ;
+    rdfs:comment "Classification, shape, undetermined requirements, and sentences whose carriers are not imported."@en .
+
+xmlmedia:EventB-media-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:clauseNumber "9.2" ;
+    ebcov:clauseNumber "9.3" ;
+    ebcov:clauseNumber "9.4" ;
+    ebcov:clauseNumber "9.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlmedia:MediaType ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#MediaType; class: Classification; claim: enumeration of application/xml, text/xml, application/xml-external-parsed-entity, text/xml-external-parsed-entity, and application/xml-dtd. The five individuals are closed by owl:AllDifferent. A registration name is xmlmedia:typeName and xmlmedia:subtypeName. That enumeration is not a phase."@en ;
+    rdfs:label "media type Event-B coverage"@en .
+
+xmlmedia:EventB-alias a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "9.2" ;
+    ebcov:clauseNumber "9.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlmedia:MediaType ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#MediaType; class: Classification; claim: functional xmlmedia:aliases. text/xml aliases application/xml, and text/xml-external-parsed-entity aliases the application external-parsed-entity type. The two individuals are not the same media type."@en ;
+    rdfs:label "alias Event-B coverage"@en .
+
+xmlmedia:EventB-requirements a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlmedia:rfc2119 ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#rfc2119; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#ReferencedPublication. The requirement words are those of the cited publication. The spine imports markup and does not import https://hiltonroscoe.com/ns/gufo/markup#requirement-levels, so the level individuals are not carriers."@en ;
+    rdfs:label "requirements language Event-B coverage"@en .
+
+xmlmedia:EventB-charset-quality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlmedia:CharsetParameter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#CharsetParameter; class: Classification; claim: functional xmlmedia:hasCharsetName. A charset parameter is a quality, and the label is a literal on that quality. The label is part of the individual."@en ;
+    rdfs:label "charset quality Event-B coverage"@en .
+
+xmlmedia:EventB-utf8-label a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlmedia:CharsetParameter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#CharsetParameter; class: Classification; claim: functional xmlmedia:hasCharsetName. UTF-8 has one serialization, and the only label for that serialization is utf-8. That is a property of the label, not a conversion."@en ;
+    rdfs:label "UTF-8 label Event-B coverage"@en .
+
+xmlmedia:EventB-utf16-forms a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Classification; claim: functional xmlmedia:hasByteOrderMarkForm. UTF-16 serializes big-endian or little-endian. The two forms are part of the mark. The conversions that add or remove a mark are separate sentences."@en ;
+    rdfs:label "UTF-16 forms Event-B coverage"@en .
+
+xmlmedia:EventB-utf32-discouraged a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:clauseNumber "C.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. UTF-32 is not recommended. The edition does not forbid it, and it does not choose a single after-state. The determined UTF-16 rules that also apply when UTF-32 is used are the conversion machines."@en ;
+    rdfs:label "UTF-32 discouraged Event-B coverage"@en .
+
+xmlmedia:EventB-mime-entity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlmedia:XmlMimeEntity ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#XmlMimeEntity; class: Classification; claim: subclass of a kind with exactly one xmlmedia:hasMediaType. An XML MIME entity is an XML entity encapsulated in a MIME entity. It is not the XML document entity, and the definition has no before and after."@en ;
+    rdfs:label "MIME entity Event-B coverage"@en .
+
+xmlmedia:EventB-coordination a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Consistency among a charset parameter, a byte-order mark, and an encoding declaration requires coordination between authors and MIME agents. The edition does not choose one after-state for that coordination."@en ;
+    rdfs:label "coordination Event-B coverage"@en .
+
+xmlmedia:EventB-utf8-recommended a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "8.1" ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:clauseNumber "C.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. UTF-8 without a byte-order mark is recommended for every XML MIME entity. The edition does not require it."@en ;
+    rdfs:label "UTF-8 recommended Event-B coverage"@en .
+
+xmlmedia:EventB-agent-kinds a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Some MIME agents are XML-aware and some are not, and some both consume and produce. The closure declares no agent class, and the edition does not choose one behavior for every agent."@en ;
+    rdfs:label "agent kinds Event-B coverage"@en .
+
+xmlmedia:EventB-supply-optional a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:clauseNumber "8.4" ;
+    ebcov:clauseNumber "C.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:CharsetParameter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#CharsetParameter; class: Undetermined; claim: unresolved. An XML-aware producer should supply a charset parameter, a byte-order mark, or both, for non-UTF-8 entities that lack an encoding declaration. The edition names more than one after-state and does not choose."@en ;
+    rdfs:label "optional supply Event-B coverage"@en .
+
+xmlmedia:EventB-correct-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. An XML-aware producer should remove or correct an encoding declaration known to be incorrect. The edition names both after-states and does not choose. The declaration itself is not in the closure."@en ;
+    rdfs:label "correct declaration Event-B coverage"@en .
+
+xmlmedia:EventB-text-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:clauseNumber "C.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. A producer must supply an XML text declaration at the start of a non-UNICODE external parsed entity that would otherwise begin with the octet sequences that look like a byte-order mark. The text declaration is an XML construct. The spine imports gUFO and markup only."@en ;
+    rdfs:label "text declaration Event-B coverage"@en .
+
+xmlmedia:EventB-user-control a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:clauseNumber "C.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:CharsetParameter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#CharsetParameter; class: Undetermined; claim: unresolved. Producers are recommended to let users control the charset parameter. The edition does not require that control and does not choose a value."@en ;
+    rdfs:label "user control Event-B coverage"@en .
+
+xmlmedia:EventB-authority-constraints a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlmedia:EncodingAuthorityConstraint ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#EncodingAuthorityConstraint; class: Classification; claim: enumeration of xmlmedia:bomIsAuthoritative and xmlmedia:charsetIsAuthoritativeAbsentBom. The two rules are constraint individuals. The order in which a consumer applies them is the two machines. This row does not reclassify a constraint as an event."@en ;
+    rdfs:label "authority constraints Event-B coverage"@en .
+
+xmlmedia:EventB-should-process a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. When the priority names an authoritative source, consumers should process the entity from that information. The edition does not require that processing. The priority itself is the authority machines."@en ;
+    rdfs:label "should process Event-B coverage"@en .
+
+xmlmedia:EventB-omitted-charset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "8.3" ;
+    ebcov:clauseNumber "8.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. When the charset parameter is omitted, an XML-aware consumer must follow section 4.3.3 of XML. That procedure is not in the closure. The spine does not import the XML ontology. The general requirement in clause 7 is a different enabling condition."@en ;
+    rdfs:label "omitted charset Event-B coverage"@en .
+
+xmlmedia:EventB-no-default a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "8.3" ;
+    ebcov:clauseNumber "8.5" ;
+    ebcov:clauseNumber "C.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. An XML-unaware consumer should not assume a default encoding when the charset parameter is omitted. The edition does not make that the only after-state."@en ;
+    rdfs:label "no default Event-B coverage"@en .
+
+xmlmedia:EventB-declaration-not-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. XML section 4.3.3 does not make an inconsistent charset parameter and encoding declaration an error. The declaration is not in the closure."@en ;
+    rdfs:label "declaration not an error Event-B coverage"@en .
+
+xmlmedia:EventB-inconsistency-warning a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. An XML-aware consumer might issue a warning when the charset parameter and the encoding declaration disagree. The edition does not require the warning."@en ;
+    rdfs:label "inconsistency warning Event-B coverage"@en .
+
+xmlmedia:EventB-bom-signature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Classification; claim: inherence of a signature quality. The mark is an encoding signature and is not markup or character data. That is true of the mark with no before and after. The conversions are separate sentences."@en ;
+    rdfs:label "BOM signature Event-B coverage"@en .
+
+xmlmedia:EventB-utf16-must-bom a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlmedia:Utf16NotEndianLabelled ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#Utf16NotEndianLabelled; class: Classification; claim: inherence https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark. A UTF-16 entity that is not labelled utf-16le or utf-16be has a leading byte-order mark. The role states that inherence. Adding the mark during conversion is a different sentence."@en ;
+    rdfs:label "UTF-16 must have BOM Event-B coverage"@en .
+
+xmlmedia:EventB-endian-no-bom a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:clauseNumber "8.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlmedia:Utf16EndianLabelled ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#Utf16EndianLabelled; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xmlmedia#Utf16NotEndianLabelled. An entity labelled utf-16le or utf-16be does not begin with a byte-order mark. The absence is the role. The removal during conversion is a different sentence."@en ;
+    rdfs:label "endian label has no BOM Event-B coverage"@en .
+
+xmlmedia:EventB-endian-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:Utf16EndianLabelled ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#Utf16EndianLabelled; class: Undetermined; claim: unresolved. An entity labelled utf-16le or utf-16be should contain an XML encoding declaration. The edition does not require the declaration, and the declaration is not in the closure."@en ;
+    rdfs:label "endian declaration Event-B coverage"@en .
+
+xmlmedia:EventB-may-add-utf8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Undetermined; claim: unresolved. Conversion into UTF-8 may add a byte-order mark. The edition names both after-states and does not choose."@en ;
+    rdfs:label "may add UTF-8 BOM Event-B coverage"@en .
+
+xmlmedia:EventB-may-add-from-endian a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Undetermined; claim: unresolved. Conversion from utf-16le or utf-16be into UTF-8 may add a UTF-8 mark, and that addition is not recommended. The edition does not choose one after-state."@en ;
+    rdfs:label "endian to UTF-8 BOM Event-B coverage"@en .
+
+xmlmedia:EventB-utf32-recognise a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:clauseNumber "C.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Undetermined; claim: unresolved. A consumer that does not support UTF-32 should still recognise UTF-32 signatures so it can report them instead of treating them as invalid UTF-16. The edition does not require that recognition."@en ;
+    rdfs:label "recognise UTF-32 Event-B coverage"@en .
+
+xmlmedia:EventB-document-should a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:XmlDocumentEntity ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#XmlDocumentEntity; class: Undetermined; claim: unresolved. A document entity should use application/xml, text/xml, or a more specific type. The edition names several after-states and does not choose."@en ;
+    rdfs:label "document media type Event-B coverage"@en .
+
+xmlmedia:EventB-dtd-should a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:ExternalDtdSubset ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#ExternalDtdSubset; class: Undetermined; claim: unresolved. An external DTD subset should use application/xml-dtd. The edition does not make that the only allowed type beyond the types it forbids."@en ;
+    rdfs:label "DTD should Event-B coverage"@en .
+
+xmlmedia:EventB-dtd-must-not a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlmedia:ExternalDtdSubset ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#ExternalDtdSubset; class: Classification; claim: cardinality xmlmedia:hasMediaType outside xmlmedia:applicationXml and xmlmedia:textXml. Those two types are forbidden. The restriction is an allValuesFrom complement. It is not a phase."@en ;
+    rdfs:label "DTD must not Event-B coverage"@en .
+
+xmlmedia:EventB-parsed-should a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:ExternalParsedEntity ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#ExternalParsedEntity; class: Undetermined; claim: unresolved. An external parsed entity should use one of the two external-parsed-entity types. The edition does not choose between them."@en ;
+    rdfs:label "parsed entity should Event-B coverage"@en .
+
+xmlmedia:EventB-parsed-must-not a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlmedia:ExternalParsedEntity ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#ExternalParsedEntity; class: Classification; claim: cardinality xmlmedia:hasMediaType. application/xml and text/xml are forbidden unless the entity is also a document entity. The ontology keeps that overlap and forbids the two types on a non-document external parsed entity. The restriction is not a phase."@en ;
+    rdfs:label "parsed entity must not Event-B coverage"@en .
+
+xmlmedia:EventB-parameter-should a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:ExternalParameterEntity ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#ExternalParameterEntity; class: Undetermined; claim: unresolved. An external parameter entity should use application/xml-dtd. The edition does not make that the only allowed type beyond the types it forbids."@en ;
+    rdfs:label "parameter entity should Event-B coverage"@en .
+
+xmlmedia:EventB-parameter-must-not a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlmedia:ExternalParameterEntity ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#ExternalParameterEntity; class: Classification; claim: cardinality xmlmedia:hasMediaType outside xmlmedia:applicationXml and xmlmedia:textXml. Those two types are forbidden. The restriction is an allValuesFrom complement."@en ;
+    rdfs:label "parameter entity must not Event-B coverage"@en .
+
+xmlmedia:EventB-not-mime a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlmedia:XmlMimeEntity ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#XmlMimeEntity; class: Classification; claim: disjoint from unparsed entities, internal parsed entities, and internal parameter entities. Those XML entities are not XML MIME entities. The four subkinds are the MIME entities. That partition is not a phase."@en ;
+    rdfs:label "not a MIME entity Event-B coverage"@en .
+
+xmlmedia:EventB-prefer-application a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:MediaType ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#MediaType; class: Undetermined; claim: unresolved. application/xml and application/xml-external-parsed-entity are recommended over the text aliases. The text types remain registered."@en ;
+    rdfs:label "prefer application Event-B coverage"@en .
+
+xmlmedia:EventB-registration-basis a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Developers of a more specific XML media type are recommended to use this specification as the basis of the registration. The edition does not require that basis."@en ;
+    rdfs:label "registration basis Event-B coverage"@en .
+
+xmlmedia:EventB-suffix-should a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:clauseNumber "5" ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:StructuredSyntaxSuffix ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#StructuredSyntaxSuffix; class: Undetermined; claim: unresolved. A new XML media type should end in +xml unless generic XML processing is inappropriate, and a type for which XPointer is inappropriate should not use the convention. The edition allows both."@en ;
+    rdfs:label "suffix should Event-B coverage"@en .
+
+xmlmedia:EventB-suffix-check a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:plusXml ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#plusXml; class: Undetermined; claim: unresolved. An application may compare the last four characters of the subtype with +xml. The edition does not require the check."@en ;
+    rdfs:label "suffix check Event-B coverage"@en .
+
+xmlmedia:EventB-suffix-charset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:CharsetParameter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#CharsetParameter; class: Undetermined; claim: unresolved. A +xml type should define the charset parameter, except that a UTF-8-only type need not and a UTF-8-or-UTF-16 type might omit it. The edition does not choose one after-state."@en ;
+    rdfs:label "suffix charset Event-B coverage"@en .
+
+xmlmedia:EventB-suffix-only-mime a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:clauseNumber "9.6.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlmedia:StructuredSyntaxSuffix ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#StructuredSyntaxSuffix; class: Classification; claim: functional xmlmedia:hasStructuredSyntaxSuffix. Only a subtype that represents an XML MIME entity may register +xml. The five registrations in this specification do not use the suffix. The negative property assertions stay in the ontology."@en ;
+    rdfs:label "suffix only for MIME entities Event-B coverage"@en .
+
+xmlmedia:EventB-suffix-review a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:plusXml ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#plusXml; class: Undetermined; claim: unresolved. A media reviewer should ensure that a Specification Required registration uses +xml, and an IETF registration must follow the cited registration process. This edition does not choose an after-state of an XML MIME entity for that review."@en ;
+    rdfs:label "suffix review Event-B coverage"@en .
+
+xmlmedia:EventB-register-copy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A registration that does not use +xml should copy the charset parameter and encoding considerations of application/xml, should define the charset parameter, should record reasons for not doing so, should copy the security considerations, should refer here for magic numbers, base URIs, and the byte-order mark, and may refer here for interoperability and fragment identifiers. None of those is a single required after-state."@en ;
+    rdfs:label "registration copy Event-B coverage"@en .
+
+xmlmedia:EventB-fragment-interpret a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:clauseNumber "D" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xptr#. A conforming application must interpret a fragment that matches the XPointer Framework as that framework and the supported schemes specify. The spine does not import the XPointer ontology and this repository declares no pointer class."@en ;
+    rdfs:label "fragment interpretation Event-B coverage"@en .
+
+xmlmedia:EventB-element-scheme a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:clauseNumber "D" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xptr#. A conforming application must support the element scheme and need not support other schemes. The element scheme is not in the closure."@en ;
+    rdfs:label "element scheme Event-B coverage"@en .
+
+xmlmedia:EventB-xpointer-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. If an XPointer error is reported, this specification does not define an interpretation of the fragment. The edition names no after-state."@en ;
+    rdfs:label "XPointer error Event-B coverage"@en .
+
+xmlmedia:EventB-unregistered-scheme a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A generic processor should not implement an unregistered XPointer scheme. The edition does not make that the only after-state."@en ;
+    rdfs:label "unregistered scheme Event-B coverage"@en .
+
+xmlmedia:EventB-fragment-ascii a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xptr#. A fragment identifier is encoded by the limited US-ASCII repertoire of the XPointer Framework. That syntax is not in the closure. URI and IRI syntax are citations, not imports."@en ;
+    rdfs:label "fragment repertoire Event-B coverage"@en .
+
+xmlmedia:EventB-xml-base a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:clauseNumber "D" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. An application/xml, text/xml, or external-parsed-entity media type may use xml:base to embed a base URI. The edition does not require the attribute. XML Base and the URI comparison are citations, not imports."@en ;
+    rdfs:label "xml:base Event-B coverage"@en .
+
+xmlmedia:EventB-external-base a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A default for xml:base in an external DTD subset or external parameter entity is not recommended, because a processor need not read the external entity. The edition does not forbid the default."@en ;
+    rdfs:label "external base Event-B coverage"@en .
+
+xmlmedia:EventB-follow-xml a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. The normative requirement on XML documents and processors is to follow XML section 4.3.3, including a compatible later edition. The omitted-charset sentence has a different enabling condition. The spine does not import the XML ontology."@en ;
+    rdfs:label "follow XML Event-B coverage"@en .
+
+xmlmedia:EventB-version-limit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A specification that refers to this memo should state any limit on the XML versions it uses. The edition does not require that statement. An example that shows version 1.0 may also be read as 1.1 when the content conforms, which is not a single after-state."@en ;
+    rdfs:label "version limit Event-B coverage"@en .
+
+xmlmedia:EventB-text-utf16 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2" ;
+    ebcov:clauseNumber "8.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:textXml ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#textXml; class: Undetermined; claim: unresolved. Section 8, which has no independent normative force, restates that the UTF-16 family is not used with a text top-level type except over HTTP or HTTPS. This edition does not choose the transport."@en ;
+    rdfs:label "text and UTF-16 Event-B coverage"@en .
+
+xmlmedia:EventB-magic a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:clauseNumber "9.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:XmlMimeEntity ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#XmlMimeEntity; class: Undetermined; claim: unresolved. No leading octet sequence is always present. ASCII-compatible entities often begin with the octets of an XML declaration, and UTF-16 entities often begin with a mark plus that declaration. The shape is not required, so it is not a phase."@en ;
+    rdfs:label "magic number Event-B coverage"@en .
+
+xmlmedia:EventB-interoperability a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:clauseNumber "9.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Validating processors, the cited XML conformance sections, and attention to clause 3 are described as ways to interoperate. The edition does not choose one of them as an after-state. Identifying external parsed entities with their own type is the media-type classification."@en ;
+    rdfs:label "interoperability Event-B coverage"@en .
+
+xmlmedia:EventB-cte-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:clauseNumber "8.1" ;
+    ebcov:clauseNumber "8.2" ;
+    ebcov:clauseNumber "8.7" ;
+    ebcov:clauseNumber "9.2" ;
+    ebcov:clauseNumber "9.3" ;
+    ebcov:clauseNumber "9.4" ;
+    ebcov:clauseNumber "9.5" ;
+    ebcov:clauseNumber "9.6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. On a 7-bit transport, 8bit or binary data must be quoted-printable or base64. The edition names two after-states and does not choose. The 8-bit-clean case that requires base64 alone is a different sentence."@en ;
+    rdfs:label "quoted-printable or base64 Event-B coverage"@en .
+
+xmlmedia:EventB-cte-optional a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:clauseNumber "8.1" ;
+    ebcov:clauseNumber "8.7" ;
+    ebcov:clauseNumber "9.2" ;
+    ebcov:clauseNumber "9.3" ;
+    ebcov:clauseNumber "9.4" ;
+    ebcov:clauseNumber "9.5" ;
+    ebcov:clauseNumber "9.6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. 7bit data on a 7-bit transport, and 7bit or 8bit data on an 8-bit clean transport, do not require a content transfer encoding. The edition does not require the encoding to be absent."@en ;
+    rdfs:label "transfer encoding optional Event-B coverage"@en .
+
+xmlmedia:EventB-cte-binary-clean a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:clauseNumber "8.1" ;
+    ebcov:clauseNumber "8.2" ;
+    ebcov:clauseNumber "9.2" ;
+    ebcov:clauseNumber "9.3" ;
+    ebcov:clauseNumber "9.4" ;
+    ebcov:clauseNumber "9.5" ;
+    ebcov:clauseNumber "9.6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. On a binary-clean transport other than the HTTP case, no content transfer encoding is necessary. The edition does not forbid one. The HTTP impossibility is a different sentence."@en ;
+    rdfs:label "binary-clean transport Event-B coverage"@en .
+
+xmlmedia:EventB-suffix-fragment a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xptr#. A +xml registration must refer to clause 5 for fragment syntax and must not disallow barenames or the element scheme. It must not add syntax that overlaps the XPointer Framework. Those schemes are not in the closure."@en ;
+    rdfs:label "suffix fragment Event-B coverage"@en .
+
+xmlmedia:EventB-suffix-fragment-may a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A +xml registration may restrict the scheme subset, may require other registered schemes, may add non-overlapping syntax, and may add barename semantics for the case this specification does not interpret. The edition does not choose among those."@en ;
+    rdfs:label "suffix fragment options Event-B coverage"@en .
+
+xmlmedia:EventB-suffix-fragment-cases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A fragment that matches the XPointer syntax and does not resolve, and a fragment that does not match that syntax, are processed as the specific media type specifies. This edition does not choose that processing. A fragment that matches and resolves is the XPointer interpretation, which is not imported."@en ;
+    rdfs:label "suffix fragment cases Event-B coverage"@en .
+
+xmlmedia:EventB-security-trust a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlmedia:XmlMimeEntity ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#XmlMimeEntity; class: Undetermined; claim: unresolved. External style sheets, entity declarations, and DTDs can be a source of insecurity, and the risk varies by domain. The edition does not choose a protective after-state for those descriptions."@en ;
+    rdfs:label "security trust Event-B coverage"@en .
+
+xmlmedia:EventB-security-display a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A display processor should filter dangerous escape sequences or reset display settings after the operation. The edition names two after-states and does not choose."@en ;
+    rdfs:label "display security Event-B coverage"@en .
+
+xmlmedia:EventB-security-keys a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The ability to program keys should be blocked by filtering or by disabling that ability. The edition names two after-states and does not choose."@en ;
+    rdfs:label "key programming Event-B coverage"@en .
+
+xmlmedia:EventB-security-recursion a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Recursive entity expansion is prohibited by XML, and an XML processor must detect it. A fatal error in a DTD is that specification's error. The spine does not import the XML ontology, so those classes are not carriers."@en ;
+    rdfs:label "recursive expansion Event-B coverage"@en .
+
+xmlmedia:EventB-security-expansion a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Non-recursive expansion may exhaust finite resources when it is repeated. The edition does not choose an after-state."@en ;
+    rdfs:label "expansion resources Event-B coverage"@en .

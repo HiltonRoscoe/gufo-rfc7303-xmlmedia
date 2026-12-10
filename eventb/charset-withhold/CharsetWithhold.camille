@@ -1,0 +1,24 @@
+machine CharsetWithhold /* Abstract machine for the clause 3.1 rule that a producer must not supply a charset parameter unless the encoding is reliably known. Supplying one when it is known is not required. */
+
+sees CharsetSupply
+
+variables
+  phase /* Whether the charset parameter has been withheld. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event withhold /* Withhold the charset parameter. Clause 3.1. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ withheld
+  end
+
+end

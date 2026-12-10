@@ -1,0 +1,24 @@
+machine Utf16Recode /* Abstract machine for the clause 3.3 case that transcodes an existing UTF-8 mark into the UTF-16 mark instead of adding a second one. */
+
+sees Utf16Transcode
+
+variables
+  form /* Which encoding form the leading mark has. */
+
+invariants
+  @typing_form form∈Form
+
+events
+  event INITIALISATION
+  then
+  @init_form form ≔ utf8
+  end
+
+  event recode /* Transcode the mark into the UTF-16 mark. Clause 3.3. */
+  where
+  @grd_form form=utf8
+  then
+  @act_form form ≔ utf16
+  end
+
+end

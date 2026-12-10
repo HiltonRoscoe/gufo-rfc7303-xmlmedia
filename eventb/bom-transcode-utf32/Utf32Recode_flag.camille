@@ -1,0 +1,37 @@
+machine Utf32Recode_flag /* When the original encoding is UTF-8 and a mark is already present, conversion into UTF-32 transcodes that mark. The concrete event strengthens the guard. */
+
+refines Utf32Recode
+
+sees Utf32Transcode
+
+variables
+  form /* Retained from Utf32Recode. */
+  asUtf32 /* The mark was transcoded to UTF-32 form. Not a second quality. */
+
+invariants
+  @typing_form form∈Form
+  @typing_flag asUtf32∈BOOL
+  @glue form=utf32⇔asUtf32=TRUE /* Gluing invariant. The UTF-32 form is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_form form ≔ utf8
+  @init_flag asUtf32 ≔ FALSE
+  end
+
+  event recode_present /* Into UTF-32, and the source is UTF-8 with a mark already present. Clause 3.3. */
+  refines recode
+  any intoUtf32 utf8WithBom
+  where
+  @grd_form form=utf8
+  @grd_into intoUtf32∈BOOL
+  @grd_target intoUtf32=TRUE
+  @grd_prior utf8WithBom∈BOOL
+  @grd_kept utf8WithBom=TRUE
+  then
+  @act_form form ≔ utf32
+  @act_flag asUtf32 ≔ TRUE
+  end
+
+end

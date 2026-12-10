@@ -1,0 +1,80 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+
+# Clause 3.2 charset priority. Not part of the reasoned ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#charset-authority-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "RFC 7303 charset authority Event-B coverage"@en ;
+    rdfs:comment "The clause 3.2 rule that a charset parameter is authoritative when no byte-order mark is present. The development is eventb/charset-authority/."@en .
+
+xmlmedia:EventB-charset-source a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "CharsetAuthority.buc" ;
+    ebcov:rodinElement "Source" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: source is pending or charset. Machine state for the authoritative source when the byte-order-mark rule does not apply. The constants are not the constraint individuals."@en ;
+    rdfs:label "charset source Event-B coverage"@en .
+
+xmlmedia:EventB-charset-source-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "CharsetSelection.bum" ;
+    ebcov:rodinElement "source" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: source names the chosen encoding source. The variable is machine state. It does not reclassify xmlmedia:charsetIsAuthoritativeAbsentBom."@en ;
+    rdfs:label "charset source variable Event-B coverage"@en .
+
+xmlmedia:EventB-charset-select a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "8.1" ;
+    ebcov:clauseNumber "8.6" ;
+    ebcov:clauseNumber "8.7" ;
+    ebcov:clauseNumber "8.8" ;
+    ebcov:clauseNumber "C.3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "CharsetSelection.bum" ;
+    ebcov:rodinElement "select" ;
+    ebcov:guard "source=pending" ;
+    ebcov:action "source ≔ charset" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: source=pending, then source ≔ charset. With no byte-order mark, a charset parameter is the authoritative encoding source. Section 8 and appendix C restate this rule and add no after-state."@en ;
+    rdfs:label "select charset Event-B coverage"@en .
+
+xmlmedia:EventB-charset-select-labelled a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "8.1" ;
+    ebcov:clauseNumber "8.6" ;
+    ebcov:clauseNumber "8.7" ;
+    ebcov:clauseNumber "8.8" ;
+    ebcov:clauseNumber "C.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CharsetSelection_label.bum" ;
+    ebcov:rodinElement "select_labelled" ;
+    ebcov:refines "select" ;
+    ebcov:guard "source=pending" ;
+    ebcov:guard "mark∈BOOL" ;
+    ebcov:guard "mark=FALSE" ;
+    ebcov:guard "label∈BOOL" ;
+    ebcov:guard "label=TRUE" ;
+    ebcov:action "source ≔ charset" ;
+    ebcov:action "charsetAuthoritative ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: no byte-order mark and a charset parameter is present, then source ≔ charset. Both conditions are boolean parameters. xmlmedia:CharsetParameter stays the quality, not this phase."@en ;
+    rdfs:label "labelled charset Event-B coverage"@en .
+
+xmlmedia:EventB-charset-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CharsetSelection_label.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: source=charset exactly when charsetAuthoritative is TRUE. source is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "charset gluing invariant"@en .
+
+xmlmedia:EventB-charset-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CharsetSelection_label.bum" ;
+    ebcov:rodinElement "charsetAuthoritative" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: charsetAuthoritative records that the charset parameter was chosen. The flag is machine state."@en ;
+    rdfs:label "charset authority flag Event-B coverage"@en .

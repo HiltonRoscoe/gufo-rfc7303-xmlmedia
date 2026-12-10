@@ -1,0 +1,13 @@
+context CharsetAuthority /* Shallow context for the clause 3.2 rule that, with no byte-order mark, a charset parameter is authoritative when it is present. Source is machine state. */
+
+sets
+  Source /* Pending, or the charset parameter chosen as the authoritative source. */
+
+constants
+  pending
+  charset
+
+axioms
+  @sources partition(Source,{pending},{charset}) /* The selection has not run, or it has chosen the charset parameter. */
+
+end

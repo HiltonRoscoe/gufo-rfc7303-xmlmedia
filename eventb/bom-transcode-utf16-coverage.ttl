@@ -1,0 +1,76 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+
+# Clause 3.3 transcoding of a UTF-8 mark into the UTF-16 mark. Not part of the reasoned ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#bom-transcode-utf16-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "RFC 7303 UTF-16 mark transcoding Event-B coverage"@en ;
+    rdfs:comment "The clause 3.3 case that transcodes a UTF-8 mark into the UTF-16 mark. The development is eventb/bom-transcode-utf16/."@en .
+
+xmlmedia:EventB-utf16-form a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "context" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "Utf16Transcode.buc" ;
+    ebcov:rodinElement "Form" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: form is utf8 or utf16. Machine state for the mark being transcoded. The constants are not an enumeration of xmlmedia:hasByteOrderMarkForm."@en ;
+    rdfs:label "UTF-16 form Event-B coverage"@en .
+
+xmlmedia:EventB-utf16-form-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "Utf16Recode.bum" ;
+    ebcov:rodinElement "form" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: form names the mark being transcoded. The variable is machine state. xmlmedia:hasByteOrderMarkForm stays a datatype property."@en ;
+    rdfs:label "UTF-16 form variable Event-B coverage"@en .
+
+xmlmedia:EventB-utf16-recode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "Utf16Recode.bum" ;
+    ebcov:rodinElement "recode" ;
+    ebcov:guard "form=utf8" ;
+    ebcov:action "form ≔ utf16" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: form=utf8, then form ≔ utf16. An existing UTF-8 mark is transcoded into the UTF-16 mark. Adding a mark is a different after-state."@en ;
+    rdfs:label "recode UTF-16 Event-B coverage"@en .
+
+xmlmedia:EventB-utf16-recode-present a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "Utf16Recode_flag.bum" ;
+    ebcov:rodinElement "recode_present" ;
+    ebcov:refines "recode" ;
+    ebcov:guard "form=utf8" ;
+    ebcov:guard "intoUtf16∈BOOL" ;
+    ebcov:guard "intoUtf16=TRUE" ;
+    ebcov:guard "utf8WithBom∈BOOL" ;
+    ebcov:guard "utf8WithBom=TRUE" ;
+    ebcov:action "form ≔ utf16" ;
+    ebcov:action "asUtf16 ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: into UTF-16 from UTF-8 with a mark already present, then form ≔ utf16. The appropriate mark is the UTF-16 mark, not a choice of endian octets."@en ;
+    rdfs:label "recode present UTF-16 Event-B coverage"@en .
+
+xmlmedia:EventB-utf16-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "Utf16Recode_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: form=utf16 exactly when asUtf16 is TRUE. form is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "UTF-16 transcode gluing invariant"@en .
+
+xmlmedia:EventB-utf16-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlmedia:LeadingByteOrderMark ;
+    ebcov:rodinComponent "Utf16Recode_flag.bum" ;
+    ebcov:rodinElement "asUtf16" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlmedia#LeadingByteOrderMark; class: Transition; claim: asUtf16 records the transcoded UTF-16 mark. The flag is machine state."@en ;
+    rdfs:label "UTF-16 transcode flag Event-B coverage"@en .

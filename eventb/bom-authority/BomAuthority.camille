@@ -1,0 +1,13 @@
+context BomAuthority /* Shallow context for the clause 3.2 rule that a leading byte-order mark is authoritative when it is present. Source is machine state. It is not xmlmedia:EncodingAuthorityConstraint and it is not an enumeration of that class. */
+
+sets
+  Source /* Pending, or the byte-order mark chosen as the authoritative source. */
+
+constants
+  pending
+  bom
+
+axioms
+  @sources partition(Source,{pending},{bom}) /* The selection has not run, or it has chosen the byte-order mark. */
+
+end

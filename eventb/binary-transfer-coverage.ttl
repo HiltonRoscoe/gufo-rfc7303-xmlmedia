@@ -1,0 +1,80 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+
+# Clause 9.1 base64 of binary data on an 8-bit clean transport. Not part of the reasoned ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#binary-transfer-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "RFC 7303 binary transfer Event-B coverage"@en ;
+    rdfs:comment "The clause 9.1 rule that binary data on an 8-bit clean transport is base64. The development is eventb/binary-transfer/."@en .
+
+xmlmedia:EventB-coding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "BinaryTransfer.buc" ;
+    ebcov:rodinElement "Coding" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: coding is raw or base64. Machine state for the required transfer encoding. The closure declares no content-transfer-encoding class."@en ;
+    rdfs:label "coding Event-B coverage"@en .
+
+xmlmedia:EventB-coding-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Base64Encode.bum" ;
+    ebcov:rodinElement "coding" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: coding names the transfer encoding that has been applied. The variable is machine state."@en ;
+    rdfs:label "coding variable Event-B coverage"@en .
+
+xmlmedia:EventB-encode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:clauseNumber "9.2" ;
+    ebcov:clauseNumber "9.3" ;
+    ebcov:clauseNumber "9.4" ;
+    ebcov:clauseNumber "9.5" ;
+    ebcov:clauseNumber "9.6.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Base64Encode.bum" ;
+    ebcov:rodinElement "encode" ;
+    ebcov:guard "coding=raw" ;
+    ebcov:action "coding ≔ base64" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: coding=raw, then coding ≔ base64. Binary data on an 8-bit clean transport is base64. The other registrations repeat this encoding consideration. Quoted-printable is not an after-value of this event."@en ;
+    rdfs:label "encode Event-B coverage"@en .
+
+xmlmedia:EventB-encode-binary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:clauseNumber "9.2" ;
+    ebcov:clauseNumber "9.3" ;
+    ebcov:clauseNumber "9.4" ;
+    ebcov:clauseNumber "9.5" ;
+    ebcov:clauseNumber "9.6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Base64Encode_flag.bum" ;
+    ebcov:rodinElement "encode_binary" ;
+    ebcov:refines "encode" ;
+    ebcov:guard "coding=raw" ;
+    ebcov:guard "eightBit∈BOOL" ;
+    ebcov:guard "eightBit=TRUE" ;
+    ebcov:guard "binary∈BOOL" ;
+    ebcov:guard "binary=TRUE" ;
+    ebcov:action "coding ≔ base64" ;
+    ebcov:action "encoded ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: an 8-bit clean transport of binary data, then coding ≔ base64. The closure declares no transport class, so both conditions are boolean parameters."@en ;
+    rdfs:label "encode binary Event-B coverage"@en .
+
+xmlmedia:EventB-encode-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Base64Encode_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: coding=base64 exactly when encoded is TRUE. coding is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "encode gluing invariant"@en .
+
+xmlmedia:EventB-encode-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Base64Encode_flag.bum" ;
+    ebcov:rodinElement "encoded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: encoded records that base64 was applied. The flag is machine state."@en ;
+    rdfs:label "encode flag Event-B coverage"@en .
